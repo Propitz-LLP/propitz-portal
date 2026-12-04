@@ -11,7 +11,7 @@ import { field } from "@/components/fieldClass";
 const initial: LookupState = {};
 
 const day = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : null;
+  iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }) : null;
 
 /** Reference plus the mobile it was made with: the customer's status, in their words. */
 export default function StatusLookupForm({ reference = "" }: { reference?: string }) {

@@ -42,6 +42,9 @@ import { IconWhatsApp } from "@/components/Icon";
 import { field } from "@/components/fieldClass";
 import { awaitingMs, formatDuration } from "@/lib/enquiryReports";
 
+/** Vercel renders in UTC; the team reads Indian time. */
+const IST = "Asia/Kolkata";
+
 type StateFilter = EnquiryStatus | "all" | "active";
 type Queue = "all" | "unassigned" | "mine" | "callbacks";
 type Sort = "newest" | "priority" | "stale";
@@ -330,9 +333,9 @@ const STATUS_STYLE: Record<EnquiryStatus, string> = {
 function describeCallback(due: string): { text: string; tone: "overdue" | "today" | "later" } {
   const at = new Date(due);
   const now = new Date();
-  const time = at.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
-  const day = at.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-  const today = at.toDateString() === now.toDateString();
+  const time = at.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: IST });
+  const day = at.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: IST });
+  const today = at.toLocaleDateString("en-CA", { timeZone: IST }) === now.toLocaleDateString("en-CA", { timeZone: IST });
   if (at.getTime() < now.getTime()) return { text: `Callback overdue · ${today ? time : day}`, tone: "overdue" };
   if (today) return { text: `Callback today · ${time}`, tone: "today" };
   return { text: `Callback ${day} · ${time}`, tone: "later" };
@@ -364,7 +367,13 @@ function when(iso: string | null) {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  return d.toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: IST,
+  });
 }
 
 /** "3 days", "5 hours" — how long it has sat in its current state. */
@@ -460,7 +469,7 @@ function EnquiryRow({
             </span>
           )}
           {isCase && e.status !== "closed" && (
-            <span className="mt-0.5 block">Last activity {age(e.lastActivityAt) ?? "just now"} ago</span>
+            <span className="mt-0.5 block">Last activity {age(e.lastActivityAt)?.concat(" ago") ?? "just now"}</span>
           )}
           {notes > 0 && (
             <span className="mt-0.5 block">
