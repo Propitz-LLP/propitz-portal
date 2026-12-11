@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import ServiceCard from "@/components/ServiceCard";
@@ -6,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
 import { services } from "@/data/services";
 import { IMG } from "@/data/site";
+import { STRESSED_ASSET_PATH, stressedAsset } from "@/data/stressedAssets";
 
 export const metadata: Metadata = pageMetadata({
   title: "Property Services in Chennai & Tamil Nadu",
@@ -31,6 +33,19 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* A separate service, for lenders, developers and investors. */}
+          <Link
+            href={STRESSED_ASSET_PATH}
+            className="mt-12 flex flex-col gap-4 rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow-card)] transition-colors hover:border-brand sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-faint">Also from PropITZ</span>
+              <span className="mt-1 block text-2xl text-ink">{stressedAsset.title}</span>
+              <span className="mt-1.5 block max-w-2xl leading-relaxed text-body">{stressedAsset.summary}</span>
+            </span>
+            <span className="shrink-0 font-semibold text-brand">{stressedAsset.cta} →</span>
+          </Link>
         </div>
       </section>
       <CTASection />

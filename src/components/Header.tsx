@@ -7,6 +7,7 @@ import { useState } from "react";
 import { site } from "@/data/site";
 import { requestHref } from "@/data/leads";
 import { freeTools, servicesDetail } from "@/data/home";
+import { STRESSED_ASSET_PATH, stressedAsset } from "@/data/stressedAssets";
 import { propertyTypes } from "@/data/marketplace";
 import AuthNav from "@/components/AuthNav";
 // --- Location picker (disabled) ----------------------------------------
@@ -163,6 +164,14 @@ export default function Header() {
                       </Link>
                     ))}
                   </div>
+                  <Link
+                    href={STRESSED_ASSET_PATH}
+                    onClick={() => setMegaFor(null)}
+                    className="mt-2 flex items-baseline justify-between gap-3 rounded-[10px] border-t border-line px-2.5 pb-2 pt-3 transition-colors hover:bg-bg-alt"
+                  >
+                    <span className="text-[13.5px] font-semibold text-ink">{stressedAsset.title}</span>
+                    <span className="text-xs text-muted">For lenders, developers and investors</span>
+                  </Link>
                 </div>
 
                 <div className="border-l border-line pl-8">
@@ -268,6 +277,16 @@ export default function Header() {
                   </span>
                 </Link>
               ))}
+              <Link
+                href={STRESSED_ASSET_PATH}
+                onClick={() => setDrawerFor(null)}
+                className="mt-1 flex min-h-[52px] items-center rounded-xl border-t border-line px-3 py-1.5 transition-colors hover:bg-bg-alt"
+              >
+                <span>
+                  <span className="block text-sm font-semibold leading-[1.3] text-ink">{stressedAsset.title}</span>
+                  <span className="block text-xs text-muted">For lenders, developers and investors</span>
+                </span>
+              </Link>
             </div>
 
             <p className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.09em] text-faint">

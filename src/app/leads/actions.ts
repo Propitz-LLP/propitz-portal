@@ -16,6 +16,7 @@ import { RATE_LIMITED, withinRateLimit } from "@/lib/rateLimit";
 import { CANONICAL_URL } from "@/lib/siteUrl";
 import { CAMPAIGN_KEYS, type Campaign } from "@/data/enquiries";
 import { STATUS_PAGE } from "@/lib/caseEmails";
+import { STRESSED_REQUIREMENT, STRESSED_ROLES } from "@/data/stressedAssets";
 
 const text = (formData: FormData, key: string, max: number) =>
   String(formData.get(key) ?? "").trim().slice(0, max);
@@ -85,6 +86,31 @@ export async function submitLead(
 
   switch (source) {
     case "request": {
+      // Stressed Asset Resolution: its own fields, saved as a request so it
+      // becomes a case with a reference like any other.
+      if (text(formData, "form", 40) === "stressed-asset") {
+        const role = text(formData, "role", 60);
+        const organisation = text(formData, "organisation", 160);
+        const description = text(formData, "description", 1700);
+        const typedMobile = text(formData, "mobile", 30);
+        if (!name) return { error: "Please enter your name." };
+        if (typedMobile && !phone.valid) return { error: mobileError(phone.country) };
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+          return { error: "Please check your email address." };
+        if (!phone.valid && !email)
+          return { error: "Please give an email address or a mobile number so we can reply." };
+        if (!STRESSED_ROLES.includes(role as (typeof STRESSED_ROLES)[number]))
+          return { error: "Please choose your role." };
+        if (!location) return { error: "Please tell us where the asset is." };
+        if (!description) return { error: "Please describe the asset and what is holding it up." };
+        row.requirement = STRESSED_REQUIREMENT;
+        // No contact preference is asked for: "using the details you provided".
+        row.preferred_channel = null;
+        row.message = [`Role: ${role}`, organisation ? `Company: ${organisation}` : null, "", description]
+          .filter((l) => l !== null)
+          .join("\n");
+        break;
+      }
       const requirement = text(formData, "requirement", 120);
       const channel = text(formData, "channel", 20);
       if (!name) return { error: "Please enter your name." };
@@ -239,7 +265,9 @@ async function confirmToCustomer(reference: string, lead: Record<string, string 
       ? "by phone"
       : lead.preferred_channel === "Email"
         ? "by email"
-        : "on WhatsApp";
+        : lead.preferred_channel === "WhatsApp"
+          ? "on WhatsApp"
+          : "using the details you provided";
 
   const html = notificationHtml(
     `Your request ${reference}`,

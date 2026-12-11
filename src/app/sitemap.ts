@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CANONICAL_URL } from "@/lib/siteUrl";
 import { services } from "@/data/services";
+import { STRESSED_ASSET_PATH } from "@/data/stressedAssets";
 import { resources } from "@/data/resources";
 import { publishedPosts } from "@/data/blog";
 
@@ -40,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", "weekly", 1),
     page("/services", "monthly", 0.9),
     ...services.map((s) => page(`/services/${s.slug}`, "monthly", 0.8)),
+    page(STRESSED_ASSET_PATH, "monthly", 0.8),
     page("/property-marketplace", "daily", 0.9),
     page("/property-marketplace?view=specialists", "weekly", 0.7),
     page("/sell", "monthly", 0.8),

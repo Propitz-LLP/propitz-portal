@@ -23,11 +23,14 @@ export default function MobileField({
   onInvalidChange,
   /** Hide the visible label where the surrounding card is tight. */
   labelHidden = false,
+  /** Off where another field (an email) can stand in for the mobile. */
+  required = true,
 }: {
   defaultCountry?: string;
   defaultValue?: string;
   onInvalidChange?: (invalid: boolean) => void;
   labelHidden?: boolean;
+  required?: boolean;
 }) {
   const [country, setCountry] = useState(defaultCountry);
   const [mobile, setMobile] = useState(defaultValue);
@@ -100,7 +103,7 @@ export default function MobileField({
           name="mobile"
           type="tel"
           inputMode="tel"
-          required
+          required={required}
           autoComplete="tel-national"
           aria-invalid={invalid}
           className={`${field} rounded-l-none ${invalid ? fieldError : ""}`}

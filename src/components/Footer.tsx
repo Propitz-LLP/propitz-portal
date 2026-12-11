@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { STRESSED_ASSET_PATH, stressedAsset } from "@/data/stressedAssets";
 import Image from "next/image";
 import { site, nav, whatsappHref } from "@/data/site";
 import { services } from "@/data/services";
@@ -67,6 +68,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={STRESSED_ASSET_PATH} className="text-slate-400 transition-colors hover:text-accent">
+                {stressedAsset.title}
+              </Link>
+            </li>
           </ul>
         </div>
 
