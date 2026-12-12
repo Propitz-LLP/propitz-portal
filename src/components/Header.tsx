@@ -164,12 +164,16 @@ export default function Header() {
                       </Link>
                     ))}
                   </div>
+                  <p className="mb-3 mt-5 border-t border-line pt-5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-faint">
+                    Specialist advisory
+                  </p>
                   <Link
                     href={STRESSED_ASSET_PATH}
                     onClick={() => setMegaFor(null)}
-                    className="mt-2 flex items-baseline justify-between gap-3 rounded-[10px] border-t border-line px-2.5 pb-2 pt-3 transition-colors hover:bg-bg-alt"
+                    className="flex items-baseline gap-2 rounded-[10px] px-2.5 py-2 transition-colors hover:bg-bg-alt"
                   >
                     <span className="text-[13.5px] font-semibold text-ink">{stressedAsset.title}</span>
+                    <span aria-hidden="true" className="text-faint">→</span>
                     <span className="text-xs text-muted">For lenders, developers and investors</span>
                   </Link>
                 </div>
@@ -277,10 +281,16 @@ export default function Header() {
                   </span>
                 </Link>
               ))}
+            </div>
+
+            <p className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.09em] text-faint">
+              Specialist advisory
+            </p>
+            <div className="mb-6 flex flex-col gap-0.5">
               <Link
                 href={STRESSED_ASSET_PATH}
                 onClick={() => setDrawerFor(null)}
-                className="mt-1 flex min-h-[52px] items-center rounded-xl border-t border-line px-3 py-1.5 transition-colors hover:bg-bg-alt"
+                className="flex min-h-[52px] items-center rounded-xl px-3 py-1.5 transition-colors hover:bg-bg-alt"
               >
                 <span>
                   <span className="block text-sm font-semibold leading-[1.3] text-ink">{stressedAsset.title}</span>
