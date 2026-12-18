@@ -7,8 +7,12 @@
 
 export type LeadSource = "request" | "seller" | "checklist" | "newsletter";
 
-/** `reference` is the case reference (PRZ-YYMM-NNNN), for requests and seller callbacks. */
-export type LeadState = { ok?: boolean; error?: string; reference?: string };
+/**
+ * `reference` is the case reference (PRZ-YYMM-NNNN), for requests and
+ * seller callbacks. `respondBy` is the first-response promise for a
+ * request ("by Tuesday 17 December"), from data/responseTimes.ts.
+ */
+export type LeadState = { ok?: boolean; error?: string; reference?: string; respondBy?: string };
 
 /**
  * Requirement categories on the Start a Request form. The key lets any

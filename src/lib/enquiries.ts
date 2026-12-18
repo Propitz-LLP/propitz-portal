@@ -155,6 +155,7 @@ function toEvent(row: Row): EnquiryEvent {
     type: ([
       "call", "meeting", "site_visit", "callback", "data_request",
       "status_change", "owner_change", "priority_change", "created",
+      "customer_message", "reply",
     ].includes(type)
       ? type
       : "note") as EnquiryEvent["type"],

@@ -53,6 +53,7 @@ export const LIMITS = {
   register: { max: 8, window: 60 * 60 },
   "password-reset": { max: 5, window: 15 * 60 },
   "status-lookup": { max: 10, window: 15 * 60 },
+  "request-reply": { max: 20, window: 15 * 60 },
 } as const;
 
 export type RateLimitBucket = keyof typeof LIMITS;

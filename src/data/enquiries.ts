@@ -1,3 +1,5 @@
+import { responseWindow } from "@/data/responseTimes";
+
 /* ------------------------------------------------------------------ */
 /*  Shape of an enquiry.                                               */
 /*                                                                     */
@@ -171,7 +173,7 @@ export function permittedMoves(status: EnquiryStatus, isCase: boolean, resume: C
   const awaiting: Move = {
     to: "awaiting_data",
     label: "Pause: awaiting data from the customer",
-    note: "What is needed from the customer?",
+    note: "What is needed from the customer? They see this in My Requests and by email.",
   };
   const close: Move = { to: "closed", label: "Close", closure: true };
 
@@ -240,7 +242,12 @@ export type EnquiryEvent = {
     | "status_change"
     | "owner_change"
     | "priority_change"
-    | "created";
+    | "created"
+    /** Written by the customer under My Requests. */
+    | "customer_message"
+    /** A reply from the team that the customer sees. */
+    | "reply";
+  /** Set by the database from the type (20261216 migration), never chosen. */
   visibility: "internal" | "customer";
   body: string | null;
   callOutcome: CallOutcome | null;
@@ -256,7 +263,7 @@ export type EnquiryEvent = {
   fromValue: string | null;
   toValue: string | null;
   author: string;
-  /** "agent" (contributor) or "lead" (admin). */
+  /** "agent" (contributor), "lead" (admin) or "customer". */
   authorRole: string;
   createdAt: string;
 };
@@ -326,7 +333,7 @@ export const CUSTOMER_STATUS: Record<CaseState, { label: string; message: string
   new: {
     label: "Received",
     message:
-      "We have your request. A coordinator will review it and contact you. Initial review normally begins within one business day.",
+      `We have your request. A coordinator will review it and contact you ${responseWindow(null)}.`,
   },
   contacted: {
     label: "Under review",

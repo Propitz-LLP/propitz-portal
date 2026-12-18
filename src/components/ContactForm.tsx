@@ -37,9 +37,10 @@ export default function ContactForm({ need }: { need?: RequirementKey }) {
       <div className="card p-6 sm:p-8">
         <p className="text-xl font-semibold text-ink">Thank you. Your request is in.</p>
         {state.reference && <ReferenceBox reference={state.reference} />}
-        <p className="mt-2 leading-relaxed text-body">
-          A coordinator will review it and get back to you the way you asked.
-          Initial review normally begins within one business day.
+        <p className="mt-3 leading-relaxed text-body">
+          <strong className="font-semibold text-ink">What happens next:</strong> a coordinator
+          reviews your request and contacts you the way you asked,{" "}
+          <strong className="font-semibold text-ink">{state.respondBy ?? "within one business day"}</strong>.
         </p>
         <a
           href={whatsappHref(

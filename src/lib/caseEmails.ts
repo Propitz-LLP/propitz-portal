@@ -38,6 +38,8 @@ export async function emailCaseUpdate(input: {
   name: string | null;
   from: EnquiryStatus | null;
   to: CaseState;
+  /** Awaiting data: what is needed, as the team wrote it for the customer. */
+  detail?: string | null;
 }) {
   const subject = subjectFor(input.from, input.to, input.reference);
   if (!subject) return;
@@ -47,9 +49,70 @@ export async function emailCaseUpdate(input: {
   const html = notificationHtml(
     subject,
     `<p style="margin:0 0 10px">Hi ${esc(first)},</p>
-     <p style="margin:0 0 10px"><strong>${esc(status.label)}.</strong> ${esc(status.message)}</p>
+     <p style="margin:0 0 10px"><strong>${esc(status.label)}.</strong> ${esc(status.message)}</p>${
+       input.to === "awaiting_data" && input.detail
+         ? `<p style="margin:0 0 10px"><strong>What we need from you:</strong></p><p style="margin:0 0 10px;padding:10px 12px;background:#fdf6e7;border-radius:8px;white-space:pre-wrap">${esc(input.detail)}</p>`
+         : ""
+     }
      <p style="margin:0 0 10px">Your reference is <strong>${esc(input.reference)}</strong>. You can check its status any time at ${esc(STATUS_PAGE)} with your reference and mobile number.</p>`,
     "You are receiving this because you have an open request with PropITZ. Reply to this email to reach the team."
   );
   await sendEmail({ to: input.email, subject, html, replyTo: NOTIFY_EMAIL });
+}
+
+/** "Sign in to read and reply", where the customer can. */
+const MY_REQUESTS = `${CANONICAL_URL}/account/requests`;
+
+/**
+ * A reply from the team, by email (FR-MS-07). The text is in the email
+ * itself, so a customer without an account still gets it; with an
+ * account it is also under My Requests. No documents or links to them
+ * (CON-NT-02).
+ */
+export async function emailTeamReply(input: {
+  reference: string;
+  email: string;
+  name: string | null;
+  body: string;
+}) {
+  const first = (input.name ?? "").split(/\s+/)[0] || "there";
+  const subject = `A message about your request ${input.reference}`;
+  const html = notificationHtml(
+    subject,
+    `<p style="margin:0 0 10px">Hi ${esc(first)},</p>
+     <p style="margin:0 0 10px">We have sent you a message about your request <strong>${esc(input.reference)}</strong>:</p>
+     <p style="margin:0 0 10px;padding:10px 12px;background:#f4f6fb;border-radius:8px;white-space:pre-wrap">${esc(input.body)}</p>
+     <p style="margin:0 0 10px">You can reply to this email, or sign in at ${esc(MY_REQUESTS)} with this email address to see the full history and reply there.</p>`,
+    "You are receiving this because you have a request with PropITZ."
+  );
+  return sendEmail({ to: input.email, subject, html, replyTo: NOTIFY_EMAIL });
+}
+
+/**
+ * A customer replied under My Requests (FR-MS-05): tell the owner, or
+ * the team inbox when nobody owns the case yet.
+ */
+export async function emailCustomerReplied(input: {
+  reference: string;
+  name: string | null;
+  ownerEmail: string | null;
+  status: string;
+  body: string;
+  customerEmail: string | null;
+}) {
+  const waiting = input.status === "awaiting_data";
+  const subject = `${input.reference} · ${waiting ? "Customer replied to your request for information" : "Customer replied"}: ${input.name ?? "customer"}`;
+  const html = notificationHtml(
+    subject,
+    `<p style="margin:0 0 10px"><strong>${esc(input.name ?? "The customer")}</strong> wrote on <strong>${esc(input.reference)}</strong>${waiting ? ", which is waiting for information from them. If this is what was asked for, resume the case" : ""}:</p>
+     <p style="margin:0 0 10px;padding:10px 12px;background:#f4f6fb;border-radius:8px;white-space:pre-wrap">${esc(input.body)}</p>
+     <p style="margin:0 0 10px">It is marked unread in Enquiries at ${esc(`${CANONICAL_URL}/account/enquiries`)}.</p>`,
+    "Sent because a customer replied under My Requests."
+  );
+  return sendEmail({
+    to: input.ownerEmail ?? NOTIFY_EMAIL,
+    subject,
+    html,
+    replyTo: input.customerEmail ?? undefined,
+  });
 }

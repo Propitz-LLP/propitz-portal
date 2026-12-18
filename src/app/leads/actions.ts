@@ -11,6 +11,7 @@ import {
 } from "@/data/leads";
 import { DEFAULT_COUNTRY, isValidMobile, mobileError, toE164 } from "@/lib/phone";
 import { NOTIFY_EMAIL, esc, notificationHtml, row, sendEmail } from "@/lib/email";
+import { firstResponseBy } from "@/data/responseTimes";
 import { HUMAN_CHECK_FAILED, isHuman } from "@/lib/turnstile";
 import { RATE_LIMITED, withinRateLimit } from "@/lib/rateLimit";
 import { CANONICAL_URL } from "@/lib/siteUrl";
@@ -199,13 +200,17 @@ export async function submitLead(
     if (typeof data === "string") reference = data;
   }
 
-  // Saved. Now tell someone, because the site promises a reply within a
-  // business day and nobody watches the table. A failure here is logged,
+  // Saved. Now tell someone, because the customer has been promised a
+  // reply (data/responseTimes.ts) and nobody watches the table. A failure here is logged,
   // never surfaced: the lead is already safe.
-  await notifyTeam(source, row, reference, campaign);
-  if (reference && row.email) await confirmToCustomer(reference, row);
+  // FR-QT-03: what happens next, and by when. Seller callbacks are at
+  // the time the seller chose, so they carry no separate promise.
+  const respondBy = source === "request" ? firstResponseBy(row.requirement, new Date()) : undefined;
 
-  return { ok: true, reference };
+  await notifyTeam(source, row, reference, campaign);
+  if (reference && row.email) await confirmToCustomer(reference, row, respondBy);
+
+  return { ok: true, reference, respondBy };
 }
 
 /** Subject lines that read well in an inbox list. */
@@ -258,7 +263,7 @@ async function notifyTeam(
  * (FR-QT-02/03). WhatsApp and SMS follow once those channels exist. No
  * links or documents, per CON-NT-02; a reply reaches the team.
  */
-async function confirmToCustomer(reference: string, lead: Record<string, string | null>) {
+async function confirmToCustomer(reference: string, lead: Record<string, string | null>, respondBy?: string) {
   const first = (lead.name ?? "").split(/\s+/)[0] || "there";
   const channel =
     lead.preferred_channel === "Call"
@@ -273,8 +278,8 @@ async function confirmToCustomer(reference: string, lead: Record<string, string 
     `Your request ${reference}`,
     `<p style="margin:0 0 10px">Hi ${esc(first)},</p>
      <p style="margin:0 0 10px">We have your request${lead.requirement ? ` about <strong>${esc(lead.requirement.toLowerCase())}</strong>` : ""}. Your reference is <strong>${esc(reference)}</strong> — please quote it whenever you contact us.</p>
-     <p style="margin:0 0 10px"><strong>What happens next:</strong> a coordinator will review it and contact you ${channel}. Initial review normally begins within one business day.</p>
-     <p style="margin:0 0 10px">You can check its status any time at ${esc(STATUS_PAGE)} with your reference and mobile number.</p>`,
+     <p style="margin:0 0 10px"><strong>What happens next:</strong> a coordinator will review it and contact you ${channel} ${esc(respondBy ?? "within one business day")}.</p>
+     <p style="margin:0 0 10px">You can check its status any time at ${esc(STATUS_PAGE)} with your reference and mobile number, or sign in to propitz.com with this email address to follow it and reply under My Requests.</p>`,
     "You are receiving this because you submitted a request on propitz.com. Reply to this email if anything needs correcting."
   );
 

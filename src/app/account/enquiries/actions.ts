@@ -6,7 +6,7 @@ import { requireContributor } from "@/lib/roles";
 import { CV_BUCKET } from "@/data/applications";
 import { DEFAULT_COUNTRY, isValidMobile, mobileError, toE164 } from "@/lib/phone";
 import { REQUIREMENTS } from "@/data/leads";
-import { emailCaseUpdate } from "@/lib/caseEmails";
+import { emailCaseUpdate, emailTeamReply } from "@/lib/caseEmails";
 import {
   isCallOutcome,
   isClosureReason,
@@ -93,6 +93,7 @@ export async function transitionEnquiry(
       name: before.name,
       from: isEnquiryStatus(before.status) ? before.status : null,
       to: change.to,
+      detail: change.to === "awaiting_data" ? note : null,
     }).catch((e) => console.error("enquiries: update email failed —", (e as Error).message));
   }
 
@@ -292,4 +293,40 @@ export async function applicationFileUrl(path: string): Promise<{ url?: string; 
     return { error: "That file could not be opened. It may have been deleted." };
   }
   return { url: data.signedUrl };
+}
+
+/**
+ * A reply the customer sees (FR-CS-09, FR-MS-07): on the timeline, under
+ * their My Requests, and by email when there is an address. Written by
+ * case_reply() (20261216 migration), which only takes cases.
+ */
+export async function replyToCustomer(id: string, category: EnquiryCategory, text: string): Promise<Result & { emailed?: boolean }> {
+  await requireContributor();
+
+  if (category !== "request" && category !== "seller") return { error: "Only service requests take replies." };
+  const body = text.trim();
+  if (!body) return { error: "Write the reply first." };
+  if (body.length > 4000) return { error: "Keep it under 4,000 characters." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("case_reply", { p_id: id, p_body: body });
+  if (error) {
+    console.error("enquiries: reply refused —", error.message);
+    if (error.code === "PGRST202") return { error: "Replies need the 20261216 database migration. Ask whoever runs Supabase to apply it." };
+    return { error: explain(error) };
+  }
+
+  const to = data as { reference?: string | null; email?: string | null; name?: string | null } | null;
+  let emailed = false;
+  if (to?.email && to.reference) {
+    emailed = await emailTeamReply({ reference: to.reference, email: to.email, name: to.name ?? null, body }).catch(
+      (e) => {
+        console.error("enquiries: reply email failed —", (e as Error).message);
+        return false;
+      }
+    );
+  }
+
+  revalidatePath("/account/enquiries");
+  return { emailed };
 }

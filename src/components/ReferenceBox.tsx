@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 /**
  * The case reference on a thank-you screen (Requirements v2.0, FR-QT-02):
  * what the customer quotes from now on, so it is the thing to see.
@@ -12,7 +14,11 @@ export default function ReferenceBox({ reference }: { reference: string }) {
         <a href={`/request-status?ref=${reference}`} className="font-semibold text-brand underline-offset-4 hover:underline">
           Check its status
         </a>{" "}
-        any time with your reference and mobile number.
+        any time with your reference and mobile number, or{" "}
+        <Link href="/account/requests" className="font-semibold text-brand underline-offset-4 hover:underline">
+          follow it in My Requests
+        </Link>{" "}
+        when you sign in with the email address you gave.
       </p>
     </div>
   );

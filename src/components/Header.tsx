@@ -9,7 +9,7 @@ import { requestHref } from "@/data/leads";
 import { freeTools, servicesDetail } from "@/data/home";
 import { STRESSED_ASSET_PATH, stressedAsset } from "@/data/stressedAssets";
 import { propertyTypes } from "@/data/marketplace";
-import AuthNav from "@/components/AuthNav";
+import AuthNav, { useSignedIn } from "@/components/AuthNav";
 // --- Location picker (disabled) ----------------------------------------
 // The location pill and its picker are commented out of the header rather
 // than deleted, so they can be switched back on. To re-enable: restore
@@ -45,6 +45,13 @@ const simpleNav = [
  */
 export default function Header() {
   const pathname = usePathname();
+  const signedIn = useSignedIn();
+
+  // The main call to action. Signed-in customers get My Requests, which
+  // has its own "Start a New Request" button; everyone else starts one.
+  const cta = signedIn
+    ? { href: "/account/requests", label: "My Requests" }
+    : { href: requestHref(), label: "Start a Request" };
 
   // Menus are tied to the path they were opened on, so a route change
   // closes them without a state-setting effect.
@@ -114,13 +121,13 @@ export default function Header() {
               >
                 Join PropITZ
               </Link>
-              <AuthNav />
+              <AuthNav signedIn={signedIn} />
             </div>
             <Link
-              href={requestHref()}
+              href={cta.href}
               className="hidden items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:inline-flex"
             >
-              Start a Request
+              {cta.label}
               <IconArrow size={15} />
             </Link>
             <button
@@ -363,7 +370,7 @@ export default function Header() {
                 >
                   Join PropITZ
                 </Link>
-                <AuthNav variant="mobile" />
+                <AuthNav variant="mobile" signedIn={signedIn} />
               </div>
             </div>
 
@@ -387,11 +394,11 @@ export default function Header() {
             </div>
 
             <Link
-              href={requestHref()}
+              href={cta.href}
               onClick={() => setDrawerFor(null)}
               className="btn-primary w-full justify-center gap-3 py-3.5 text-[15px]"
             >
-              Start a Request
+              {cta.label}
               <IconArrow size={16} />
             </Link>
           </div>

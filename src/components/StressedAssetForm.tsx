@@ -32,6 +32,12 @@ export default function StressedAssetForm() {
       <div className={PANEL} role="status">
         <p className="text-xl font-semibold text-ink">{enquiry.thanks}</p>
         {state.reference && <ReferenceBox reference={state.reference} />}
+        {state.respondBy && (
+          <p className="mt-3 leading-relaxed text-body">
+            <strong className="font-semibold text-ink">What happens next:</strong> we will contact you{" "}
+            <strong className="font-semibold text-ink">{state.respondBy}</strong>.
+          </p>
+        )}
         <a
           href={whatsappHref(
             state.reference

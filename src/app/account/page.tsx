@@ -54,6 +54,17 @@ export default async function AccountPage() {
                 details below so we can reach you about your enquiries.
               </p>
 
+              <Link
+                href="/account/requests"
+                className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-100 transition-colors hover:ring-brand"
+              >
+                <span>
+                  <span className="block text-[15px] font-semibold text-ink">My Requests</span>
+                  <span className="block text-sm text-body">See where your requests stand, and reply to us.</span>
+                </span>
+                <span aria-hidden className="text-brand">→</span>
+              </Link>
+
               <ProfileForm
                 fullName={fullName}
                 email={user.email ?? ""}

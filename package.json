@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:rates": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/data/registrationRates.test.ts"
+    "test:rates": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/data/registrationRates.test.ts",
+    "test:data": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/data/registrationRates.test.ts src/data/responseTimes.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

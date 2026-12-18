@@ -5,6 +5,7 @@ import {
   applicationFileUrl,
   logEntry,
   markSeen,
+  replyToCustomer,
   setOwner,
   setPriority,
   transitionEnquiry,
@@ -582,6 +583,7 @@ function EnquiryRow({
 
           {isCase && <OwnerPanel enquiry={e} viewer={viewer} team={team} />}
           <StatePanel enquiry={e} />
+          {isCase && <ReplyPanel enquiry={e} />}
           <LogPanel enquiry={e} />
           <Timeline events={e.events} />
         </div>
@@ -1021,6 +1023,65 @@ function LogPanel({ enquiry: e }: { enquiry: Enquiry }) {
   );
 }
 
+/**
+ * A reply the customer sees (FR-CS-09): kept apart from the internal log
+ * and styled differently, so nobody types a note into the wrong box.
+ */
+function ReplyPanel({ enquiry: e }: { enquiry: Enquiry }) {
+  const [body, setBody] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState<string | null>(null);
+  const [saving, start] = useTransition();
+
+  const send = () =>
+    start(async () => {
+      setError(null);
+      setSent(null);
+      const result = await replyToCustomer(e.id, e.category, body);
+      if (result.error) setError(result.error);
+      else {
+        setBody("");
+        setSent(
+          result.emailed
+            ? "Sent. The customer has it by email and under My Requests."
+            : e.email
+              ? "Saved under My Requests, but the email did not go. Tell the customer another way."
+              : "Saved under My Requests. There is no email address, so tell the customer by phone or WhatsApp."
+        );
+      }
+    });
+
+  return (
+    <div className="mt-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
+      <p className="text-[12.5px] font-semibold text-brand-dark">Reply to the customer</p>
+      <p className="mt-0.5 text-[12px] text-body">
+        The customer sees this{e.email ? ` — by email to ${e.email} and` : ""} under My Requests. Customer vocabulary only.
+      </p>
+      <textarea
+        value={body}
+        onChange={(ev) => setBody(ev.target.value)}
+        rows={2}
+        maxLength={4000}
+        aria-label="Reply to the customer"
+        placeholder="Write to the customer"
+        className={`${field} mt-2.5`}
+      />
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={send}
+          disabled={!body.trim() || saving}
+          className="btn-primary justify-center px-5 py-2.5 text-[13px] disabled:opacity-50"
+        >
+          {saving ? "Sending…" : "Send to customer"}
+        </button>
+        {sent && <p className="text-[13px] text-emerald-800">{sent}</p>}
+        {error && <p className="text-[13px] text-red-700">{error}</p>}
+      </div>
+    </div>
+  );
+}
+
 function Timeline({ events }: { events: EnquiryEvent[] }) {
   if (events.length === 0) return <p className="mt-4 text-[13px] text-muted">Nothing on the timeline yet.</p>;
 
@@ -1074,19 +1135,32 @@ function Timeline({ events }: { events: EnquiryEvent[] }) {
                 </strong>
               ) : v.type === "data_request" ? (
                 <strong className="font-semibold text-ink">Requested from the customer</strong>
+              ) : v.type === "customer_message" ? (
+                <strong className="font-semibold text-ink">Message from the customer</strong>
+              ) : v.type === "reply" ? (
+                <strong className="font-semibold text-ink">Reply to the customer</strong>
               ) : (
                 <strong className="font-semibold text-ink">Note</strong>
               )}
             </p>
+            {v.visibility === "customer" && (
+              <span className="ml-0 mt-1 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-dark ring-1 ring-brand-100">
+                {v.type === "customer_message" ? "From the customer" : "Customer sees this"}
+              </span>
+            )}
             {v.body && (
-              <p className="mt-1 whitespace-pre-wrap rounded-lg bg-surface p-2.5 text-[13.5px] leading-relaxed text-ink ring-1 ring-line">
+              <p
+                className={`mt-1 whitespace-pre-wrap rounded-lg p-2.5 text-[13.5px] leading-relaxed text-ink ring-1 ${
+                  v.visibility === "customer" ? "bg-brand-50 ring-brand-100" : "bg-surface ring-line"
+                }`}
+              >
                 {v.body}
               </p>
             )}
             {v.nextAction && <p className="mt-1 text-[13px] text-body">Next: {v.nextAction}</p>}
             <p className="mt-0.5 text-[12px] text-muted">
               {v.author}
-              {v.authorRole === "lead" ? " (lead)" : ""} · {when(v.createdAt)}
+              {v.authorRole === "lead" ? " (lead)" : v.authorRole === "customer" ? " (customer)" : ""} · {when(v.createdAt)}
             </p>
           </li>
         ))}

@@ -20,7 +20,7 @@ import { safeRedirect, HOME } from "@/lib/redirectTo";
  * mounted across those redirects, so it also re-reads the session on every
  * navigation; otherwise it keeps saying "Login" until a manual refresh.
  */
-export default function AuthNav({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
+export function useSignedIn(): boolean {
   const [signedIn, setSignedIn] = useState(false);
   const pathname = usePathname();
 
@@ -47,6 +47,23 @@ export default function AuthNav({ variant = "desktop" }: { variant?: "desktop" |
       subscription.unsubscribe();
     };
   }, [pathname]);
+
+  return signedIn;
+}
+
+/**
+ * The header reads the session once with useSignedIn and passes it here,
+ * so the "Start a Request" / "My Requests" button and this link always
+ * agree. False until the browser has checked, like the server render.
+ */
+export default function AuthNav({
+  variant = "desktop",
+  signedIn,
+}: {
+  variant?: "desktop" | "mobile";
+  signedIn: boolean;
+}) {
+  const pathname = usePathname();
 
   // safeRedirect drops the auth screens themselves, so /login never points
   // back at itself and the fallback is the home page.
