@@ -118,11 +118,12 @@ export async function submitLead(
       if (!phone.valid) return { error: mobileError(phone.country) };
       if (!REQUIREMENTS.some((r) => r.label === requirement))
         return { error: "Please choose what you need help with." };
-      if (!location) return { error: "Please tell us where the property is." };
+      if (!location) return { error: "Please enter an address." };
       if (!CHANNELS.includes(channel as (typeof CHANNELS)[number]))
         return { error: "Please choose how we should contact you." };
       if (channel === "Email" && !email.includes("@"))
         return { error: "Please add your email address so we can reply by email." };
+      if (!row.message) return { error: "Please describe your request." };
       row.requirement = requirement;
       row.preferred_channel = channel;
       break;
@@ -239,7 +240,7 @@ async function notifyTeam(
       row("Mobile", lead.phone),
       row("Email", lead.email),
       row("Needs help with", lead.requirement),
-      row("Property location", lead.property_location),
+      row("Address", lead.property_location),
       row("Preferred contact", lead.preferred_channel),
       row("Call at", lead.preferred_call_time),
       row("Message", lead.message),

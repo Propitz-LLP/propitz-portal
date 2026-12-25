@@ -83,17 +83,18 @@ export default function ContactForm({ need }: { need?: RequirementKey }) {
               Choose one
             </option>
             {REQUIREMENTS.map((r) => (
-              <option key={r.key} value={r.label}>
+              <option
+                key={r.key}
+                value={r.label}
+                // Phones draw their own list and may ignore this.
+                className={r.key === "other" ? "bg-brand-50 font-bold text-brand" : undefined}
+              >
                 {r.label}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className={label} htmlFor="req-location">Property location</label>
-          <input id="req-location" name="location" required className={field} placeholder="Area, town or district" />
-        </div>
-        <div className="sm:col-span-2">
           <label className={label} htmlFor="req-email">
             Email{" "}
             <span className="font-normal text-muted">
@@ -109,6 +110,10 @@ export default function ContactForm({ need }: { need?: RequirementKey }) {
             className={field}
             placeholder="you@example.com"
           />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={label} htmlFor="req-location">Address</label>
+          <input id="req-location" name="location" required className={field} placeholder="Area, town or district" />
         </div>
       </div>
 
@@ -140,9 +145,9 @@ export default function ContactForm({ need }: { need?: RequirementKey }) {
 
       <div className="mt-4">
         <label className={label} htmlFor="req-message">
-          Anything else? <span className="font-normal text-muted">(optional)</span>
+          Describe your request
         </label>
-        <textarea id="req-message" name="message" rows={4} className={field} placeholder="Survey number, deadlines, what you have tried so far…" />
+        <textarea id="req-message" name="message" required rows={4} className={field} placeholder="Survey number, deadlines, what you have tried so far…" />
       </div>
 
       {state.error && (

@@ -492,7 +492,7 @@ function EnquiryRow({
             />
             <Detail
               label={
-                e.category === "professional" ? "Areas covered" : e.category === "application" ? "Based in" : "Property location"
+                e.category === "professional" ? "Areas covered" : e.category === "application" ? "Based in" : "Address"
               }
               value={e.location}
             />

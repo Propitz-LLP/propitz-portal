@@ -116,7 +116,7 @@ export default function NewCaseForm() {
           </select>
         </div>
         <div>
-          <label className={label} htmlFor="nc-location">Property location</label>
+          <label className={label} htmlFor="nc-location">Address</label>
           <input id="nc-location" name="location" maxLength={200} placeholder="Area, town or district" className={field} />
         </div>
         <div>

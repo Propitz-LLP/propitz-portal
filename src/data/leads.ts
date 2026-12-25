@@ -23,12 +23,12 @@ export const REQUIREMENTS = [
   { key: "sell", label: "Selling a property" },
   { key: "verify", label: "Verifying a property" },
   { key: "register", label: "Registering a property" },
-  { key: "documents", label: "Documents (Patta, EC, checklist)" },
+  { key: "documents", label: "Documents verification and opinions" },
   { key: "sro", label: "Sub-Registrar Office process" },
-  { key: "advisory", label: "Deciding what to do with a property" },
-  { key: "professional", label: "Finding a property professional" },
-  { key: "structuring", label: "Structuring a transaction" },
-  { key: "negotiation", label: "Preparing for a negotiation" },
+  { key: "advisory", label: "Property advisory services" },
+  { key: "professional", label: "Engaging a professional" },
+  { key: "structuring", label: "Compliance support" },
+  { key: "negotiation", label: "Help for negotiation" },
   { key: "other", label: "Something else" },
 ] as const;
 
