@@ -10,8 +10,9 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { roleOf, type Role } from "@/lib/roleOf";
 
-export type Role = "admin" | "contributor";
+export type { Role };
 
 export type Viewer = {
   id: string;
@@ -29,20 +30,7 @@ export async function getViewer(): Promise<Viewer | null> {
   } = await supabase.auth.getUser();
   if (!user?.email) return null;
 
-  // A missing table (migration not run yet) or a row that isn't there both
-  // mean the same thing to the app: no role.
-  const { data } = await supabase
-    .from("contributors")
-    .select("role")
-    .eq("email", user.email.toLowerCase())
-    .maybeSingle();
-
-  const role = data?.role;
-  return {
-    id: user.id,
-    email: user.email,
-    role: role === "admin" || role === "contributor" ? role : null,
-  };
+  return { id: user.id, email: user.email, role: await roleOf(supabase, user.email) };
 }
 
 /** Guard for the management screens. Sends people back where they belong. */

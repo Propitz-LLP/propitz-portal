@@ -63,12 +63,12 @@ export const registrationWalkthrough = {
       text: "Where legal verification is part of your case, an independent advocate reviews the title chain before registration is scheduled.",
     },
     {
-      title: "We book the TNREGINET slot",
-      text: "You are told who must be present, and what is paid at the counter.",
+      title: "We guide the TNREGINET step",
+      text: "A token for the office, or online submission where STAR 3.0 requires it. You are told who must be present, if anyone.",
     },
     {
       title: "Assistance on the day",
-      text: "Where included, a PropITZ coordinator accompanies you through the SRO process, as far as the office permits.",
+      text: "Where a visit is needed and this is included, a PropITZ coordinator accompanies you through the SRO process, as far as the office permits.",
     },
   ],
   /** A preview of the downloadable checklist; the PDF has the full list. */
@@ -79,6 +79,30 @@ export const registrationWalkthrough = {
     "Approvals, where applicable",
     "ID & PAN of every party",
   ],
+};
+
+/**
+ * "What is STAR 3.0?" on the homepage. Government facts: keep in step with the
+ * STAR 3.0 guide in data/resources.ts, which records the official sources.
+ */
+export const starExplainer = {
+  summary:
+    "STAR 3.0 is the Tamil Nadu Registration Department's new property registration system, launched in January 2026. Some documents are now registered fully online, so whether you visit the Sub-Registrar Office depends on what you are registering.",
+  points: [
+    {
+      title: "New plot or flat: online only",
+      text: "Since 17 August 2026, the first sale by a promoter or builder is submitted online. No office visit and no token.",
+    },
+    {
+      title: "Home loan papers: online through your bank",
+      text: "Since 15 September 2026, this covers the deposit of title deeds, and the receipt when the loan is repaid.",
+    },
+    {
+      title: "Resale: expect one visit",
+      text: "You can submit the documents online first, then visit the office for photos and fingerprints.",
+    },
+  ],
+  href: "/resources/star-3-online-property-registration-tamil-nadu",
 };
 
 /**
@@ -109,6 +133,7 @@ export const phygital = {
 export const freeTools = [
   { label: "Stamp duty & registration fee calculator", href: "/resources/stamp-duty-registration-fee-calculator" },
   { label: "Land area converter", href: "/resources/land-measurement-conversion" },
+  { label: "STAR 3.0 online registration guide", href: "/resources/star-3-online-property-registration-tamil-nadu" },
   { label: "Sub-Registrar Office (SRO) guide", href: "/resources/sub-registrar-office-sro-information-tamil-nadu" },
   { label: "EC, Patta, Chitta & GV", href: "/resources/ec-patta-chitta-gv" },
   { label: "PropITZ professional network", href: "/resources/propitz-professional-network" },

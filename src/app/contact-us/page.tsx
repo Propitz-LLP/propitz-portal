@@ -107,7 +107,7 @@ export default async function ContactPage({
       </section>
 
       {/* Map */}
-      <section className="pb-20">
+      <section className="pb-12 sm:pb-16">
         <div className="container-px">
           <SectionHeading
             eyebrow="Our office"

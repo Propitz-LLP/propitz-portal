@@ -21,7 +21,7 @@ export default function PageHero({
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-brand-dark/70" aria-hidden />
-      <div className="container-px relative pb-16 pt-32 sm:pb-24 sm:pt-40">
+      <div className="container-px relative py-12 sm:py-16">
         <nav className="mb-4 flex items-center gap-2 text-sm text-slate-300">
           <Link href="/" className="hover:text-brand-light">
             Home

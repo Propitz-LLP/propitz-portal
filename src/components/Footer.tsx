@@ -10,7 +10,7 @@ import { VENDOR_PANEL_PATH } from "@/data/vendorPanel";
 export default function Footer() {
   return (
     <footer className="dark-grid mt-auto text-slate-300">
-      <div className="container-px grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.2fr_1.2fr]">
+      <div className="container-px grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.2fr_1.2fr]">
         {/* Brand */}
         <div className="lg:pr-8">
           <Link href="/" className="inline-flex items-center">
@@ -90,7 +90,7 @@ export default function Footer() {
         {/* Clears the fixed WhatsApp / back-to-top buttons (FloatingButtons):
             below them on phones, beside them from sm up. */}
         <div className="container-px flex flex-col items-center gap-3 pt-6 pb-32 text-center text-sm text-slate-400 sm:flex-row sm:justify-between sm:pb-6 sm:pr-24 sm:text-left">
-          <p>© 2026 PropITZ, operated by {site.legalEntity}. All rights reserved.</p>
+          <p>© 2026 PropITZ. All rights reserved.</p>
           {/* Legal and transparency links (legal pack, Part III). Add
               "Cancellation & Refund Policy" when paid online services launch. */}
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1 sm:justify-end">

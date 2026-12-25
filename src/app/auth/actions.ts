@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isValidMobile, toE164, mobileError, DEFAULT_COUNTRY } from "@/lib/phone";
-import { safeRedirect, HOME } from "@/lib/redirectTo";
+import { safeRedirect, staffRedirect, HOME } from "@/lib/redirectTo";
+import { roleOf } from "@/lib/roleOf";
 import { siteOrigin } from "@/lib/siteUrl";
 import { LEGAL_VERSION } from "@/data/legal";
 import { HUMAN_CHECK_FAILED, isHuman } from "@/lib/turnstile";
@@ -29,7 +30,8 @@ function readCredentials(formData: FormData) {
 
 /**
  * Where to land after signing in or up: the screen the user came from, or
- * the home page. The one exception is a missing mobile number — that has to
+ * the home page. Admins and contributors go to My Account instead (see
+ * signIn). The other exception is a missing mobile number — that has to
  * be collected, so those users are sent into /account, where the proxy holds
  * them on the completion step.
  */
@@ -125,7 +127,10 @@ export async function signIn(
 
   if (error) return { error: error.message };
 
+  const staff = await roleOf(supabase, data.user?.email);
+
   revalidatePath("/", "layout");
+  if (staff) redirect(staffRedirect(formData.get("redirect")));
   redirect(destination(formData, Boolean(data.user?.user_metadata?.mobile)));
 }
 

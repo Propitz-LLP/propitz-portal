@@ -44,7 +44,7 @@ export default async function BlogPostPage({
       <section className="relative overflow-hidden bg-ink">
         <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${post.image})` }} aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-brand-dark/70" aria-hidden />
-        <div className="container-px relative py-20 sm:py-24">
+        <div className="container-px relative py-12 sm:py-16">
           <nav className="mb-4 flex items-center gap-2 text-sm text-slate-300">
             <Link href="/" className="hover:text-brand-light">Home</Link>
             <span aria-hidden>/</span>

@@ -3,7 +3,7 @@ import { trustStats } from "@/data/home";
 /** Verified numbers under the hero. Figures come from data/home.ts. */
 export default function TrustStrip() {
   return (
-    <section className="container-px mt-9">
+    <section className="container-px mt-8 sm:mt-10">
       <div className="grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-3">
         {trustStats.map((s) => (
           <div key={s.value + s.strong} className="bg-surface px-6 py-5">

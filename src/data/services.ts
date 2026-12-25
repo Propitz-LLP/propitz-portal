@@ -71,7 +71,7 @@ export const services: Service[] = [
       "Identifying the Sub-Registrar Office with jurisdiction over your property",
       "Organising the documents the registration requires, and flagging gaps before the appointment",
       "Coordinating an advocate or other professional where your case needs one",
-      "Guiding the appointment and registration workflow, including the TNREGINET booking",
+      "Guiding the appointment and registration workflow, including the TNREGINET booking or online submission",
       "Execution-day support at the SRO, where included in the engagement",
     ],
     process: [
@@ -96,6 +96,10 @@ export const services: Service[] = [
         a: "PropITZ coordinates preparation and the registration process; statutory execution remains with the parties, authorised professionals and the relevant authority.",
       },
       {
+        q: "Do I still have to visit the Sub-Registrar Office?",
+        a: "It depends on the document. Since 17 August 2026, the first sale of a plot or flat must be submitted online, with no visit. Loan documents filed by banks are online too. For a resale deed, expect to visit so that photos and biometrics can be taken. The rules are changing in phases, so we confirm the current position for your case.",
+      },
+      {
         q: "Will someone assist me on registration day?",
         a: "Execution-day coordination can be included depending on the engagement and applicable SRO process.",
       },
@@ -106,7 +110,7 @@ export const services: Service[] = [
     ],
     seoTitle: "Property Registration Assistance in Chennai & Tamil Nadu",
     seoDescription:
-      "Register your property at the right Sub-Registrar Office in Tamil Nadu. PropITZ checks your documents, books the TNREGINET slot and, where included in the engagement, assists on execution day.",
+      "Register your property at the right Sub-Registrar Office in Tamil Nadu. PropITZ checks your documents, guides the TNREGINET step and, where included in the engagement, assists on execution day.",
   },
   {
     slug: "document-checklist-guidance",
@@ -254,6 +258,10 @@ export const services: Service[] = [
       {
         q: "How do I know which SRO handles my property?",
         a: "Jurisdiction is based on the property and official jurisdiction, not simply the nearest office.",
+      },
+      {
+        q: "Do I need to visit the SRO in person?",
+        a: "It depends on the document. Since 17 August 2026, the first sale of a plot or flat must be submitted online, with no visit. Loan documents filed by banks are online too. For a resale deed, expect to visit so that photos and biometrics can be taken. The rules are changing in phases, so we confirm the current position for your case.",
       },
       {
         q: "Can PropITZ help with the appointment and process?",

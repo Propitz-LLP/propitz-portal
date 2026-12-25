@@ -9,9 +9,9 @@ import { IconPerson, IconScreen } from "@/components/Icon";
  */
 export default function Phygital() {
   return (
-    <section className="section mt-16 border-y border-line bg-surface">
+    <section className="section mt-6 border-y border-line bg-surface sm:mt-8">
       <div className="container-px">
-        <div className="mb-10 max-w-[62ch]">
+        <div className="mb-7 max-w-[62ch]">
           <span className="kicker mb-3.5">Phygital support model</span>
           <h2 className="text-[clamp(28px,3.5vw,40px)] leading-[1.14]">
             A platform you can use, and people you can meet.
@@ -22,7 +22,7 @@ export default function Phygital() {
           </p>
         </div>
 
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="overflow-hidden rounded-3xl border border-line shadow-[var(--shadow-card)]">
             <Image
               src={`${IMG}/A2.jpeg`}

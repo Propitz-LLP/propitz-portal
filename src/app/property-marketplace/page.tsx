@@ -96,7 +96,7 @@ export default async function MarketplacePage() {
             title="How an introduction works"
             subtitle="Three steps from a question to the right professional."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {introduction.map((s, i) => (
               <Reveal key={s.t} delay={i * 90}>
                 <div className="card relative h-full p-6">
@@ -137,7 +137,7 @@ export default async function MarketplacePage() {
       <ListingBrowser listings={listings} />
 
       {/* Verified & enrolled */}
-      <section className="pb-16 sm:pb-20">
+      <section className="pb-12 sm:pb-16">
         <div className="container-px">
           <div className="grid gap-6 md:grid-cols-3">
             {[
@@ -172,7 +172,7 @@ export default async function MarketplacePage() {
             title="Buy / Sell workflow"
             subtitle="A structured, five-step flow from enrolment to transaction."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {workflow.map((s, i) => (
               <Reveal key={s.t} delay={i * 90}>
                 <div className="card relative h-full p-6">
@@ -196,7 +196,7 @@ export default async function MarketplacePage() {
             title="Service fee model"
             subtitle="PropITZ operates on clear service categories — with no transaction-based commissions unless separately stated."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {feeModel.map((f, i) => (
               <Reveal key={f.t} delay={i * 90}>
                 <div className="rounded-2xl bg-surface p-6 ring-1 ring-line">

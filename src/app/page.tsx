@@ -7,6 +7,7 @@ import FAQ from "@/components/FAQ";
 import CTASection from "@/components/CTASection";
 import IntentHero from "@/components/home/IntentHero";
 import TrustStrip from "@/components/home/TrustStrip";
+import StarExplainer from "@/components/home/StarExplainer";
 import Phygital from "@/components/home/Phygital";
 import ServicesGrid from "@/components/home/ServicesGrid";
 import MarketplaceTeaser from "@/components/home/MarketplaceTeaser";
@@ -28,8 +29,8 @@ function ArrowUpRight({ className = "" }: { className?: string }) {
 }
 
 /**
- * Homepage, in the order a visitor needs it: what do you need, the services
- * that answer it, why PropITZ, the marketplace, free tools, articles, FAQs,
+ * Homepage, in the order a visitor needs it: what do you need, what STAR 3.0
+ * changed about registration, the services that answer it, why PropITZ, the marketplace, free tools, articles, FAQs,
  * then the final call to action.
  *
  * Removed pre-launch because each repeated something already above it: the
@@ -43,6 +44,9 @@ export default function Home() {
       {/* hero, "What do you need help with?" and the registration walkthrough */}
       <IntentHero />
 
+      {/* the registration system those steps refer to */}
+      <StarExplainer />
+
       {/* most-used services */}
       <ServicesGrid />
 
@@ -53,24 +57,24 @@ export default function Home() {
       <MarketplaceTeaser />
 
       {/* free tools */}
-      <section className="dark-grid section mt-16 rounded-[40px]">
+      <section className="dark-grid mt-6 rounded-[40px] py-14 sm:mt-8 sm:py-20">
         <div className="container-px">
           <div className="text-center">
-            <span className="chip-plain">Free tools</span>
-            <h2 className="mx-auto mt-6 max-w-3xl text-4xl leading-tight text-white sm:text-5xl">
+            <span className="chip-plain text-white">Free tools</span>
+            <h2 className="mx-auto mt-5 max-w-3xl text-4xl leading-tight text-white sm:text-5xl">
               Work out the basics before you call anyone
             </h2>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {resourceCards.map((r) => (
-              <Link key={r.title} href={r.href} className="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-3xl p-6">
+              <Link key={r.title} href={r.href} className="group relative flex min-h-[260px] sm:min-h-[360px] flex-col justify-end overflow-hidden rounded-3xl p-6">
                 <Image src={r.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" unoptimized />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" aria-hidden />
                 <h3 className="relative text-xl leading-snug text-white">{r.title}</h3>
               </Link>
             ))}
           </div>
-          <p className="mt-12 text-center text-slate-300">
+          <p className="mt-10 text-center text-slate-300">
             Not sure where to start?{" "}
             <Link href="/contact-us" className="font-semibold text-brand-light underline underline-offset-4">
               Tell us what you need
@@ -88,10 +92,10 @@ export default function Home() {
       {posts.length > 0 && (
       <section className="section">
         <div className="container-px">
-          <div className="mb-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <span className="chip-plain">Insights</span>
-              <h2 className="mt-6 text-4xl leading-tight sm:text-5xl">From our desk</h2>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">From our desk</h2>
             </div>
             <Link href="/blog" className="btn-dark pr-3">
               View all articles
@@ -107,8 +111,8 @@ export default function Home() {
                   <div className="relative h-56 overflow-hidden rounded-3xl">
                     <Image src={p.image} alt={p.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" unoptimized />
                   </div>
-                  <h3 className="mt-6 text-xl leading-snug transition-colors group-hover:text-brand">{p.title}</h3>
-                  <div className="mt-5 border-t border-line pt-4">
+                  <h3 className="mt-4 text-xl leading-snug transition-colors group-hover:text-brand">{p.title}</h3>
+                  <div className="mt-4 border-t border-line pt-3">
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
                       Read the article
                       <ArrowUpRight className="h-4 w-4" />
@@ -124,11 +128,11 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="section pt-0">
-        <div className="container-px grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+        <div className="container-px grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:items-start">
           <div>
             <span className="chip-plain">FAQs</span>
-            <h2 className="mt-6 max-w-sm text-4xl leading-tight sm:text-5xl">Frequently asked questions</h2>
-            <p className="mt-6 max-w-sm leading-relaxed text-body">
+            <h2 className="mt-4 max-w-sm text-4xl leading-tight sm:text-5xl">Frequently asked questions</h2>
+            <p className="mt-4 max-w-sm leading-relaxed text-body">
               Short answers to what people ask us most before they start.
             </p>
           </div>

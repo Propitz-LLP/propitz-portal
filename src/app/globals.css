@@ -90,7 +90,7 @@
   }
 
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-12 sm:py-16;
   }
 
   /* White rounded label chip with a teal dot on the left */

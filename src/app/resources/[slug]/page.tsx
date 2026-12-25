@@ -63,7 +63,7 @@ export default async function ResourcePage({
           )}
           <div className="prose-content max-w-none">
             {resource.sections.map((s, i) => (
-              <Reveal key={s.heading} delay={i * 80}>
+              <Reveal key={s.heading} delay={Math.min(i, 2) * 80}>
                 <h2>{s.heading}</h2>
                 {s.body.map((p, j) => (
                   <p key={j}>{p}</p>
@@ -78,6 +78,21 @@ export default async function ResourcePage({
               </Reveal>
             ))}
           </div>
+          {resource.sources && (
+            <div className="mt-10 rounded-2xl bg-brand-50 p-5 text-sm text-body ring-1 ring-brand-100">
+              <p className="font-semibold text-ink">Official sources</p>
+              <ul className="mt-2 space-y-1.5">
+                {resource.sources.items.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3">Checked on {resource.sources.checked}. PropITZ is a private company, not a government service.</p>
+            </div>
+          )}
           {/* outside prose-content, whose paragraph and list styles would leak in */}
           <ArticleCTA slug={resource.slug} />
           </div>

@@ -93,7 +93,7 @@ export default function AboutPage() {
             title="What drives us"
             subtitle="Starting in Tamil Nadu, and growing region by region."
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 120}>
                 <div className="card h-full p-8">
@@ -117,7 +117,7 @@ export default function AboutPage() {
             title="What PropITZ does, and what professionals do"
             subtitle="PropITZ owns coordination and case management. Independent professionals own their professional work."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {[
               { title: "PropITZ", items: propitzDoes },
               { title: "Independent professionals and authorities", items: professionalsDo },
@@ -143,7 +143,7 @@ export default function AboutPage() {
       {/* Stats: verified figures only */}
       <section className="section pt-0">
         <div className="container-px">
-          <div className="rounded-3xl bg-ink px-8 py-14">
+          <div className="rounded-3xl bg-ink px-8 py-10">
             <SectionHeading light title="Experience behind the platform" />
             <div className="mx-auto mt-10 max-w-2xl">
               <Stats onDark />

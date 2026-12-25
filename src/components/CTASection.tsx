@@ -16,7 +16,7 @@ export default function CTASection({
         aria-hidden
       />
       <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 to-brand/85" aria-hidden />
-      <div className="container-px relative py-16 sm:py-20">
+      <div className="container-px relative py-12 sm:py-16">
         <Reveal className="flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
           <div className="max-w-2xl">
             <h2 className="text-2xl text-white sm:text-3xl">{heading}</h2>

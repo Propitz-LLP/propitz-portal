@@ -5,7 +5,7 @@ import { servicesDetail } from "@/data/home";
 export default function ServicesGrid() {
   return (
     <section className="section container-px">
-      <div className="mb-9 max-w-[62ch]">
+      <div className="mb-7 max-w-[62ch]">
         <span className="kicker mb-3.5">Services</span>
         <h2 className="text-[clamp(28px,3.5vw,40px)] leading-[1.14]">
           Eight services, each a named step.

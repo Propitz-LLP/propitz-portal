@@ -46,6 +46,10 @@ import { awaitingMs, formatDuration } from "@/lib/enquiryReports";
 /** Vercel renders in UTC; the team reads Indian time. */
 const IST = "Asia/Kolkata";
 
+/** The search box and dropdowns above the list, which share a row. */
+const filterField =
+  "w-full min-w-0 rounded-xl border border-line bg-surface px-3 py-2.5 text-[13px] text-ink placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20";
+
 type StateFilter = EnquiryStatus | "all" | "active";
 type Queue = "all" | "unassigned" | "mine" | "callbacks";
 type Sort = "newest" | "priority" | "stale";
@@ -167,47 +171,49 @@ export default function EnquiryList({
         ))}
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2.5">
-        <div className="flex w-full flex-wrap gap-2" role="group" aria-label="Queue">
-          {(
-            [
-              ["all", "Everything"],
-              ["unassigned", "Unassigned"],
-              ["mine", "My cases"],
-              ["callbacks", "Callbacks"],
-            ] as const
-          ).map(([key, text]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => set({ queue: key })}
-              aria-pressed={queue === key}
-              className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${
-                queue === key ? "bg-ink text-white" : "border border-line-strong bg-surface text-body"
-              }`}
-            >
-              {text}
-              {key !== "all" && (
-                <span className="ml-1.5 opacity-70">
-                  {enquiries.filter((e) => e.status !== "closed" && isCaseCategory(e.category) && inQueue(e, key)).length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
+      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Queue">
+        {(
+          [
+            ["all", "Everything"],
+            ["unassigned", "Unassigned"],
+            ["mine", "My cases"],
+            ["callbacks", "Callbacks"],
+          ] as const
+        ).map(([key, text]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => set({ queue: key })}
+            aria-pressed={queue === key}
+            className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${
+              queue === key ? "bg-ink text-white" : "border border-line-strong bg-surface text-body"
+            }`}
+          >
+            {text}
+            {key !== "all" && (
+              <span className="ml-1.5 opacity-70">
+                {enquiries.filter((e) => e.status !== "closed" && isCaseCategory(e.category) && inQueue(e, key)).length}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* One row from tablet up; on phones, search and then two by two. */}
+      <div className="mb-4 grid grid-cols-2 gap-2.5 md:grid-cols-[1.3fr_1fr_0.9fr_1fr_1.25fr]">
         <input
           type="search"
           value={filters.q}
           onChange={(e) => set({ q: e.target.value })}
           placeholder="Reference, name, phone or email"
           aria-label="Search enquiries"
-          className={`${field} min-w-0 grow basis-60 py-2.5`}
+          className={`${filterField} col-span-2 md:col-span-1`}
         />
         <select
           value={state}
           onChange={(e) => set({ state: e.target.value as StateFilter })}
           aria-label="State"
-          className={`${field} w-auto py-2.5`}
+          className={filterField}
         >
           <option value="active">Not closed</option>
           <option value="all">All states</option>
@@ -221,7 +227,7 @@ export default function EnquiryList({
           value={priority}
           onChange={(e) => set({ priority: e.target.value as Filters["priority"] })}
           aria-label="Priority"
-          className={`${field} w-auto py-2.5`}
+          className={filterField}
         >
           <option value="all">Any priority</option>
           {PRIORITIES.map((p) => (
@@ -234,7 +240,7 @@ export default function EnquiryList({
           value={origin}
           onChange={(e) => set({ origin: e.target.value as Filters["origin"] })}
           aria-label="Came in by"
-          className={`${field} w-auto py-2.5`}
+          className={filterField}
         >
           <option value="all">Any source</option>
           {ORIGINS.map((o) => (
@@ -247,7 +253,7 @@ export default function EnquiryList({
           value={sort}
           onChange={(e) => set({ sort: e.target.value as Sort })}
           aria-label="Sort"
-          className={`${field} w-auto py-2.5`}
+          className={filterField}
         >
           <option value="newest">Newest first</option>
           <option value="priority">Priority first</option>

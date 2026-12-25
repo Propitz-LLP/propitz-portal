@@ -54,56 +54,40 @@ export default async function AccountPage() {
                 details below so we can reach you about your enquiries.
               </p>
 
-              <Link
-                href="/account/requests"
-                className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-100 transition-colors hover:ring-brand"
-              >
-                <span>
-                  <span className="block text-[15px] font-semibold text-ink">My Requests</span>
-                  <span className="block text-sm text-body">See where your requests stand, and reply to us.</span>
-                </span>
-                <span aria-hidden className="text-brand">→</span>
-              </Link>
-
-              <ProfileForm
-                fullName={fullName}
-                email={user.email ?? ""}
-                country={iso}
-                mobile={national}
-              />
-
+              {/* Staff come here to work, so their screens are first. */}
               {viewer?.role && (
-                <div className="mt-8 border-t border-line pt-6">
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-faint">
-                    Marketplace
+                <div className="mt-6 rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-100">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-brand-dark">
+                    Your work
                   </p>
                   <p className="mt-2 text-sm text-body">
-                    You can add and edit marketplace data. Changes to listings
-                    are live as soon as you save them.
+                    Follow up enquiries and edit marketplace data. Changes to
+                    listings are live as soon as you save them.
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2.5">
+                  {/* One row; two by two on phones, where four do not fit. */}
+                  <div className="mt-4 grid grid-cols-2 gap-2 md:flex">
                     <Link
                       href="/account/enquiries"
-                      className="rounded-full border border-line-strong px-4 py-2.5 text-[13.5px] font-semibold text-body transition-colors hover:border-brand hover:text-brand"
+                      className="grid place-items-center rounded-full bg-brand px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[var(--shadow-soft)] transition-colors hover:bg-brand-dark md:whitespace-nowrap"
                     >
                       Enquiries
                     </Link>
                     <Link
                       href="/account/listings"
-                      className="rounded-full border border-line-strong px-4 py-2.5 text-[13.5px] font-semibold text-body transition-colors hover:border-brand hover:text-brand"
+                      className="grid place-items-center rounded-full bg-brand px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[var(--shadow-soft)] transition-colors hover:bg-brand-dark md:whitespace-nowrap"
                     >
                       Property Listings
                     </Link>
                     <Link
                       href="/account/professionals"
-                      className="rounded-full border border-line-strong px-4 py-2.5 text-[13.5px] font-semibold text-body transition-colors hover:border-brand hover:text-brand"
+                      className="grid place-items-center rounded-full bg-brand px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[var(--shadow-soft)] transition-colors hover:bg-brand-dark md:whitespace-nowrap"
                     >
                       Property Professionals
                     </Link>
                     {viewer.role === "admin" && (
                       <Link
                         href="/account/team"
-                        className="rounded-full border border-line-strong px-4 py-2.5 text-[13.5px] font-semibold text-body transition-colors hover:border-brand hover:text-brand"
+                        className="grid place-items-center rounded-full bg-brand px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[var(--shadow-soft)] transition-colors hover:bg-brand-dark md:whitespace-nowrap"
                       >
                         Who can edit
                       </Link>
@@ -111,6 +95,13 @@ export default async function AccountPage() {
                   </div>
                 </div>
               )}
+
+              <ProfileForm
+                fullName={fullName}
+                email={user.email ?? ""}
+                country={iso}
+                mobile={national}
+              />
 
               {/* Privacy & account requests (legal pack, Part III). There is no
                   self-serve deletion yet, so this points to Privacy Policy s.18. */}

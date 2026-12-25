@@ -5,7 +5,8 @@ import {
   SUPABASE_ANON_KEY,
   isSupabaseConfigured,
 } from "@/lib/supabase/config";
-import { safeRedirect } from "@/lib/redirectTo";
+import { safeRedirect, staffRedirect } from "@/lib/redirectTo";
+import { roleOf } from "@/lib/roleOf";
 
 /**
  * Query parameters the homepage may legitimately carry. Everything else on
@@ -138,10 +139,12 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Keep signed-in users out of the auth screens. They go wherever they were
-  // headed, or home — never the account page, which they didn't ask for.
+  // Keep signed-in users out of the auth screens. Customers go wherever they
+  // were headed, or home — never the account page, which they didn't ask
+  // for. Admins and contributors go to My Account, as when signing in.
   if (user && (pathname === "/login" || pathname === "/register")) {
-    const next = safeRedirect(request.nextUrl.searchParams.get("redirect"));
+    const wanted = request.nextUrl.searchParams.get("redirect");
+    const next = (await roleOf(supabase, user.email)) ? staffRedirect(wanted) : safeRedirect(wanted);
     return NextResponse.redirect(new URL(next, request.url));
   }
 

@@ -15,8 +15,8 @@ export default async function MarketplaceTeaser() {
   const { listings, sample } = await fetchHomeListings(3);
 
   return (
-    <section className="section container-px pt-0">
-      <div className="mb-7 max-w-[62ch]">
+    <section className="section container-px">
+      <div className="mb-6 max-w-[62ch]">
         <span className="kicker mb-3.5">Marketplace</span>
         <h2 className="text-[clamp(28px,3.5vw,40px)] leading-[1.14]">
           Listings we have actually looked at.
@@ -91,7 +91,7 @@ export default async function MarketplaceTeaser() {
 
       <p className="mt-4 text-[13px] leading-[1.55] text-muted">{verificationDisclaimer}</p>
 
-      <div className="mt-8 text-center">
+      <div className="mt-6 text-center">
         <Link href="/property-marketplace" className="btn-primary gap-3 py-3.5 text-[15px]">
           See all listings
         </Link>

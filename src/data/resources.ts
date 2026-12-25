@@ -9,6 +9,8 @@ export type Resource = {
   hero: string;
   image: string;
   sections: { heading: string; body: string[]; list?: string[] }[];
+  /** Official sources behind the page, shown at the end with the date checked. */
+  sources?: { checked: string; items: { label: string; href: string }[] };
 };
 
 export const resources: Resource[] = [
@@ -76,7 +78,7 @@ export const resources: Resource[] = [
     seoDescription:
       "What happens at a Tamil Nadu Sub-Registrar Office, what to prepare before your visit, and where PropITZ can help with the process.",
     hero:
-      "Every property transaction must be registered at the relevant Sub-Registrar Office (SRO). PropITZ helps you understand the process, requirements and preparation.",
+      "A property document is registered by the Sub-Registrar Office (SRO) responsible for the property. Some can now be submitted online without a visit. PropITZ helps you understand the process, requirements and preparation.",
     image: `${IMG}/project-image-2.jpg`,
     sections: [
       {
@@ -91,7 +93,129 @@ export const resources: Resource[] = [
           "Appointment and visit preparation",
         ],
       },
+      {
+        heading: "Do you still need to visit the office?",
+        body: [
+          "It depends on the document. Under STAR 3.0, the first sale of a plot or flat by a promoter or builder is submitted online, with no visit and no token. Loan documents filed by banks are online too. For a resale deed, expect to visit the Sub-Registrar Office so that photos and biometrics can be taken.",
+          "Our STAR 3.0 guide, listed under More references, explains both routes.",
+        ],
+      },
     ],
+  },
+  /*
+   * Government facts only: each statement below is in the Registration
+   * Department's Policy Note 2026-27 (sections 14.3, 14.6, 14.14, 14.15, 15),
+   * on the TNREGINET portal, or in the orders listed there under Circulars:
+   * G.O. (Ms) No. 69 of 07.07.2026, and Inspector General circulars 9644/CS1
+   * of 22.01, 18.08, 12.09 and 16.09.2026. Re-check them before editing, then
+   * update `checked`.
+   */
+  {
+    slug: "star-3-online-property-registration-tamil-nadu",
+    title: "STAR 3.0: Online Property Registration in Tamil Nadu",
+    seoTitle: "STAR 3.0 Tamil Nadu: Presenceless & Paperless Registration",
+    seoDescription:
+      "What STAR 3.0 changes for property registration in Tamil Nadu: which documents must be submitted online, when you still visit the Sub-Registrar Office, and the steps.",
+    hero:
+      "STAR 3.0 is the Tamil Nadu Registration Department's new registration system. See which documents are now submitted online, and when you still need to visit the Sub-Registrar Office.",
+    image: `${IMG}/Sub-Registrar-Office-SRO-Information.jpeg`,
+    sections: [
+      {
+        heading: "What STAR 3.0 is",
+        body: [
+          "STAR stands for Simplified and Transparent Administration of Registration. STAR 3.0 was launched on 22 January 2026 as the successor to STAR 2.0, and is used through the TNREGINET portal.",
+          "It adds two ways to register a document: presenceless, where nobody visits the Sub-Registrar Office, and paperless, where the document is submitted online and you visit only to confirm your identity.",
+        ],
+      },
+      {
+        heading: "Buying a new plot or flat: online only",
+        body: [
+          "Since 17 August 2026, the first sale of a plot and the first sale of a flat must be submitted through the presenceless method. This includes a deposit of title deeds (the home-loan document) that follows the sale.",
+          "The document is submitted online to the relevant Sub-Registrar Office, from home or from the office of a builder, advocate or document writer. No token is booked, and the registered document is sent back to the applicant's TNREGINET login.",
+        ],
+        list: [
+          "Enter the details of the parties",
+          "Complete Aadhaar eKYC, including a photo",
+          "Pay online",
+          "Submit the documents",
+          "Receive the digitally signed document in your login",
+        ],
+      },
+      {
+        heading: "How long it takes, and what happens if it is returned",
+        body: [
+          "For online-only documents, the Sub-Registrar is instructed to register the document, or send it back with specific reasons, within one working day.",
+          "A document sent back for correction can be corrected and submitted again within 30 days. Fees already paid can be used for the new submission, under the existing rules.",
+        ],
+      },
+      {
+        heading: "Home loans and loan closure",
+        body: [
+          "Since 15 September 2026, two loan documents filed through banks and financial institutions must also be registered online: the deposit of title deeds when you take a loan, and the deed of receipt when you have repaid it.",
+          "A deposit of title deeds can also be submitted from a citizen's own login. A deed of receipt must come from the login of the bank, finance company or chit fund.",
+        ],
+      },
+      {
+        heading: "Other documents that may be submitted without a visit",
+        body: [
+          "The department's January 2026 circular also allows the documents below to be submitted this way, but does not require it. Check that TNREGINET offers the option for your document before you plan around it.",
+        ],
+        list: [
+          "Sale agreement",
+          "Lease deed or agreement of lease",
+          "Mortgage and further charge deeds, with or without possession",
+          "Trust deed",
+          "Documents issued by government boards such as the Tamil Nadu Housing Board, submitted from the board's office",
+        ],
+      },
+      {
+        heading: "Paperless registration: one visit, no paper file",
+        body: [
+          "Paperless registration is open to all types of deeds. Identity is first checked by an Aadhaar OTP or fingerprint. You then submit the document online as a PDF with its supporting documents, pay online and book a token.",
+          "Once the documents have been checked, the parties, and witnesses where required, attend the Sub-Registrar Office for photos and fingerprints. The digitally signed document is sent to your login.",
+        ],
+      },
+      {
+        heading: "Buying from abroad",
+        body: [
+          "A non-resident Indian can buy a new plot or flat through a power of attorney agent. A copy of the passport or OCI card is needed, along with the agent's Aadhaar details. The Sub-Registrar must confirm that the power of attorney is still in force before registering the document.",
+        ],
+      },
+      {
+        heading: "What to have ready",
+        body: ["For an online-only submission, prepare these before you start."],
+        list: [
+          "Aadhaar details of the parties, for identity checks",
+          "A copy of each identity document, signed by its holder. It does not have to be in colour",
+          "An Encumbrance Certificate. The free one from TNREGINET is accepted, and none is needed for a deed of receipt",
+          "A clear photo of each person, with no objects or other people behind them. A blue background is not compulsory",
+          "A photograph of the property with its geo-coordinates, which is required for every type of document",
+        ],
+      },
+      {
+        heading: "After registration",
+        body: [
+          "Download the registered document within 60 days. After that, you need to apply for a certified copy, which is in black and white.",
+          "Each page carries a QR code with the document number and registration date, and the file has the Sub-Registrar's digital signature, so later changes can be detected.",
+        ],
+      },
+      {
+        heading: "Before you rely on this page",
+        body: [
+          "STAR 3.0 is being introduced in phases, so the method for your document may change. Confirm the current rule on TNREGINET or with the Sub-Registrar Office before you sign or pay.",
+        ],
+      },
+    ],
+    sources: {
+      checked: "25 December 2026",
+      items: [
+        {
+          label: "Registration Department Policy Note 2026-27, Government of Tamil Nadu (PDF)",
+          href: "https://cms.tn.gov.in/cms_migrated/document/docfiles/stamps_e_pn_2026_27.pdf",
+        },
+        { label: "TNREGINET portal. See Circulars for G.O. (Ms) No. 69 of 7 July 2026 and the 2026 circulars on STAR 3.0", href: "https://tnreginet.gov.in/portal/" },
+      ],
+    },
   },
   {
     slug: "ec-patta-chitta-gv",

@@ -30,7 +30,7 @@ const intentIcon: Record<string, (p: { size?: number; className?: string }) => R
  */
 export default function IntentHero() {
   return (
-    <section className="container-px pt-12 sm:pt-14">
+    <section className="container-px pt-8 sm:pt-10">
       {/* headline + the showreel from the live site */}
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-13">
         <div>
@@ -85,7 +85,7 @@ export default function IntentHero() {
       </div>
 
       {/* the four process intents */}
-      <p className="mt-11 mb-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-faint">
+      <p className="mt-8 mb-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-faint">
         What do you need help with?
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

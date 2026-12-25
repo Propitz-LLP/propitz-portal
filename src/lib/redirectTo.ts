@@ -32,3 +32,13 @@ export function safeRedirect(value: unknown, fallback: string = HOME): string {
 
   return path;
 }
+
+/**
+ * Where admins and contributors land after signing in. They come to work,
+ * not to browse, so it is My Account, unless they were already opening a
+ * page inside it (a link to Enquiries, say).
+ */
+export function staffRedirect(value: unknown): string {
+  const path = safeRedirect(value, "/account");
+  return /^\/account(?:[/?#]|$)/.test(path) ? path : "/account";
+}

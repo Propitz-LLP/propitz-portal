@@ -54,6 +54,12 @@ export const articleCtas: Record<string, ArticleCta> = {
     action: "Get SRO help",
     href: "/services/sro-process-assistance",
   },
+  "star-3-online-property-registration-tamil-nadu": {
+    question: "Not sure which method applies to your document?",
+    text: "Tell us about the property and the transaction. We will explain the steps, check your documents and tell you whether a visit is needed.",
+    action: "Start a registration request",
+    href: "/services/property-registration-assistance",
+  },
   "ec-patta-chitta-gv": {
     question: "Need help with Patta or an encumbrance certificate?",
     text: "Tell us what you are trying to do and we will set out the documents and steps for your case.",
