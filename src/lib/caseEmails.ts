@@ -1,6 +1,7 @@
 import { CUSTOMER_STATUS, type CaseState, type EnquiryStatus } from "@/data/enquiries";
 import { NOTIFY_EMAIL, esc, notificationHtml, sendEmail } from "@/lib/email";
 import { CANONICAL_URL } from "@/lib/siteUrl";
+import { REPLY_MARKER, replyAddress } from "@/lib/emailReply";
 
 /* ------------------------------------------------------------------ */
 /*  Updates to the customer when their case moves (Requirements v2.0,  */
@@ -11,6 +12,22 @@ import { CANONICAL_URL } from "@/lib/siteUrl";
 /* ------------------------------------------------------------------ */
 
 export const STATUS_PAGE = `${CANONICAL_URL}/request-status`;
+
+const REPLY_DOMAIN = (process.env.EMAIL_REPLY_DOMAIN ?? "").trim().toLowerCase();
+const REPLY_SECRET = process.env.EMAIL_REPLY_SECRET ?? "";
+const repliesOn = REPLY_DOMAIN.includes(".") && REPLY_SECRET.length >= 32;
+
+/**
+ * Where a customer's answer goes: the request's private address, so it
+ * lands on the timeline (app/api/email/inbound). Until EMAIL_REPLY_DOMAIN
+ * and EMAIL_REPLY_SECRET are set it is the team inbox, as before.
+ */
+export const customerReplyTo = (reference: string) =>
+  repliesOn ? replyAddress(reference, REPLY_DOMAIN, REPLY_SECRET) : NOTIFY_EMAIL;
+
+/** An email the customer can answer, with the line that separates their words from ours. */
+export const answerable = (html: string) =>
+  repliesOn ? `<p style="margin:0 0 14px;font-size:12px;color:#94a3b8">${REPLY_MARKER}</p>${html}` : html;
 
 /** Which moves are worth telling the customer about, and the subject line. */
 function subjectFor(from: EnquiryStatus | null, to: CaseState, reference: string): string | null {
@@ -57,7 +74,7 @@ export async function emailCaseUpdate(input: {
      <p style="margin:0 0 10px">Your reference is <strong>${esc(input.reference)}</strong>. You can check its status any time at ${esc(STATUS_PAGE)} with your reference and mobile number.</p>`,
     "You are receiving this because you have an open request with PropITZ. Reply to this email to reach the team."
   );
-  await sendEmail({ to: input.email, subject, html, replyTo: NOTIFY_EMAIL });
+  await sendEmail({ to: input.email, subject, html: answerable(html), replyTo: customerReplyTo(input.reference) });
 }
 
 /** "Sign in to read and reply", where the customer can. */
@@ -85,12 +102,31 @@ export async function emailTeamReply(input: {
      <p style="margin:0 0 10px">You can reply to this email, or sign in at ${esc(MY_REQUESTS)} with this email address to see the full history and reply there.</p>`,
     "You are receiving this because you have a request with PropITZ."
   );
-  return sendEmail({ to: input.email, subject, html, replyTo: NOTIFY_EMAIL });
+  return sendEmail({ to: input.email, subject, html: answerable(html), replyTo: customerReplyTo(input.reference) });
+}
+
+/** A file a customer emailed: passed on to the team, never kept on the timeline. */
+export type EmailedFile = { filename: string; path: string };
+
+const FILES_LEFT_OUT = `<p style="margin:0 0 10px"><strong>Files:</strong> the customer attached files that are not included here. Open the email in Resend, under Emails → Receiving, to download them.</p>`;
+
+/** Sends with the files; when they cannot be attached, sends without and says where they are. */
+async function sendWithFiles(
+  mail: { to: string; subject: string; replyTo?: string },
+  html: (filesNote: string) => string,
+  fileCount: number,
+  files: EmailedFile[]
+): Promise<boolean> {
+  if (files.length) {
+    const sent = await sendEmail({ ...mail, html: html(files.length < fileCount ? FILES_LEFT_OUT : ""), attachments: files });
+    if (sent) return true;
+  }
+  return sendEmail({ ...mail, html: html(fileCount ? FILES_LEFT_OUT : "") });
 }
 
 /**
- * A customer replied under My Requests (FR-MS-05): tell the owner, or
- * the team inbox when nobody owns the case yet.
+ * A customer replied under My Requests (FR-MS-05) or by email: tell the
+ * owner, or the team inbox when nobody owns the case yet.
  */
 export async function emailCustomerReplied(input: {
   reference: string;
@@ -99,20 +135,53 @@ export async function emailCustomerReplied(input: {
   status: string;
   body: string;
   customerEmail: string | null;
+  /** Set when it came by email. */
+  byEmail?: { fileCount: number; files: EmailedFile[] };
 }) {
   const waiting = input.status === "awaiting_data";
   const subject = `${input.reference} · ${waiting ? "Customer replied to your request for information" : "Customer replied"}: ${input.name ?? "customer"}`;
-  const html = notificationHtml(
+  const html = (filesNote: string) => notificationHtml(
     subject,
-    `<p style="margin:0 0 10px"><strong>${esc(input.name ?? "The customer")}</strong> wrote on <strong>${esc(input.reference)}</strong>${waiting ? ", which is waiting for information from them. If this is what was asked for, resume the case" : ""}:</p>
+    `<p style="margin:0 0 10px"><strong>${esc(input.name ?? "The customer")}</strong> wrote${input.byEmail ? " by email" : ""} on <strong>${esc(input.reference)}</strong>${waiting ? ", which is waiting for information from them. If this is what was asked for, resume the case" : ""}:</p>
      <p style="margin:0 0 10px;padding:10px 12px;background:#f4f6fb;border-radius:8px;white-space:pre-wrap">${esc(input.body)}</p>
-     <p style="margin:0 0 10px">It is marked unread in Enquiries at ${esc(`${CANONICAL_URL}/account/enquiries`)}.</p>`,
-    "Sent because a customer replied under My Requests."
+     ${filesNote}<p style="margin:0 0 10px">It is marked unread in Enquiries at ${esc(`${CANONICAL_URL}/account/enquiries`)}. Answer there to keep your reply on the request; answering this email writes to the customer directly and is not saved.</p>`,
+    input.byEmail ? "Sent because a customer answered one of our emails." : "Sent because a customer replied under My Requests."
   );
-  return sendEmail({
-    to: input.ownerEmail ?? NOTIFY_EMAIL,
-    subject,
+  return sendWithFiles(
+    { to: input.ownerEmail ?? NOTIFY_EMAIL, subject, replyTo: input.customerEmail ?? undefined },
     html,
-    replyTo: input.customerEmail ?? undefined,
-  });
+    input.byEmail?.fileCount ?? 0,
+    input.byEmail?.files ?? []
+  );
+}
+
+/**
+ * An email answer that was not put on the timeline. Passed to the team
+ * with the reason, so nothing a customer writes is lost.
+ */
+export async function emailUnfiledReply(input: {
+  reference: string;
+  reason: string;
+  from: string;
+  emailSubject: string | null;
+  ownerEmail: string | null;
+  body: string;
+  fileCount: number;
+  files: EmailedFile[];
+}) {
+  const subject = `${input.reference} · Email not added to the request`;
+  return sendWithFiles(
+    { to: input.ownerEmail ?? NOTIFY_EMAIL, subject, replyTo: input.from },
+    (filesNote) =>
+      notificationHtml(
+        subject,
+        `<p style="margin:0 0 10px">An email about <strong>${esc(input.reference)}</strong> from <strong>${esc(input.from)}</strong> was not added to the request: ${esc(input.reason)}</p>
+     <p style="margin:0 0 6px"><strong>Subject:</strong> ${esc(input.emailSubject ?? "(none)")}</p>
+     <p style="margin:0 0 10px;padding:10px 12px;background:#fdf6e7;border-radius:8px;white-space:pre-wrap">${esc(input.body || "(no text)")}</p>
+     ${filesNote}`,
+        "Check who it is from before you answer or share anything about the request."
+      ),
+    input.fileCount,
+    input.files
+  );
 }

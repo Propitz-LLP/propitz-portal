@@ -46,11 +46,14 @@ export async function sendEmail({
   html,
   to = NOTIFY_EMAIL,
   replyTo,
+  attachments,
 }: {
   subject: string;
   html: string;
   to?: string;
   replyTo?: string;
+  /** Files Resend fetches from `path` (a URL) and attaches. */
+  attachments?: { filename: string; path: string }[];
 }): Promise<boolean> {
   if (!isEmailConfigured) {
     console.warn("email: RESEND_API_KEY is not set — not sending:", subject);
@@ -72,6 +75,7 @@ export async function sendEmail({
         text: toText(html),
         // So a reply goes to the person who wrote in, not to noreply.
         ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(attachments?.length ? { attachments } : {}),
       }),
     });
 

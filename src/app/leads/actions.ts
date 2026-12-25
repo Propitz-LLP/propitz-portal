@@ -10,13 +10,13 @@ import {
   type LeadState,
 } from "@/data/leads";
 import { DEFAULT_COUNTRY, isValidMobile, mobileError, toE164 } from "@/lib/phone";
-import { NOTIFY_EMAIL, esc, notificationHtml, row, sendEmail } from "@/lib/email";
+import { esc, notificationHtml, row, sendEmail } from "@/lib/email";
 import { firstResponseBy } from "@/data/responseTimes";
 import { HUMAN_CHECK_FAILED, isHuman } from "@/lib/turnstile";
 import { RATE_LIMITED, withinRateLimit } from "@/lib/rateLimit";
 import { CANONICAL_URL } from "@/lib/siteUrl";
 import { CAMPAIGN_KEYS, type Campaign } from "@/data/enquiries";
-import { STATUS_PAGE } from "@/lib/caseEmails";
+import { STATUS_PAGE, answerable, customerReplyTo } from "@/lib/caseEmails";
 import { STRESSED_REQUIREMENT, STRESSED_ROLES } from "@/data/stressedAssets";
 
 const text = (formData: FormData, key: string, max: number) =>
@@ -286,7 +286,7 @@ async function confirmToCustomer(reference: string, lead: Record<string, string 
   await sendEmail({
     to: lead.email!,
     subject: `Your PropITZ request ${reference}`,
-    html,
-    replyTo: NOTIFY_EMAIL,
+    html: answerable(html),
+    replyTo: customerReplyTo(reference),
   });
 }
