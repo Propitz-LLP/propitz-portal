@@ -5,7 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { site, IMG, whatsappHref } from "@/data/site";
-import { REQUIREMENTS, type RequirementKey } from "@/data/leads";
+import { REQUIREMENTS, cleanFrom, type RequirementKey } from "@/data/leads";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us: Start a Property Request in Chennai",
@@ -52,9 +52,9 @@ export default async function ContactPage({
   searchParams,
 }: {
   // `searchParams` is a promise in this Next.js version.
-  searchParams: Promise<{ need?: string }>;
+  searchParams: Promise<{ need?: string; from?: string }>;
 }) {
-  const { need } = await searchParams;
+  const { need, from } = await searchParams;
   const preselect = REQUIREMENTS.some((r) => r.key === need)
     ? (need as RequirementKey)
     : undefined;
@@ -100,7 +100,7 @@ export default async function ContactPage({
           {/* Start a Request. The anchor lets every "Start a request" button land here. */}
           <Reveal delay={120}>
             <div id="request" className="scroll-mt-28">
-              <ContactForm need={preselect} />
+              <ContactForm need={preselect} from={cleanFrom(from)} />
             </div>
           </Reveal>
         </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/data/site";
-import { requestHref } from "@/data/leads";
+import { requestHrefFor } from "@/data/leads";
 import { freeTools, servicesDetail } from "@/data/home";
 import { STRESSED_ASSET_PATH, stressedAsset } from "@/data/stressedAssets";
 import { propertyTypes } from "@/data/marketplace";
@@ -51,7 +51,12 @@ export default function Header() {
   // has its own "Start a New Request" button; everyone else starts one.
   const cta = signedIn
     ? { href: "/account/requests", label: "My Requests" }
-    : { href: requestHref(), label: "Start a Request" };
+    : {
+        // The specialist service has its own form; other service and resource
+        // pages open the shared one with their service chosen.
+        href: pathname === STRESSED_ASSET_PATH ? `${STRESSED_ASSET_PATH}#enquiry` : requestHrefFor(pathname),
+        label: "Start a Request",
+      };
 
   // Menus are tied to the path they were opened on, so a route change
   // closes them without a state-setting effect.
@@ -235,6 +240,13 @@ export default function Header() {
                         {t.label}
                       </Link>
                     ))}
+                    <Link
+                      href="/resources"
+                      onClick={() => setMegaFor(null)}
+                      className="rounded-[10px] px-2.5 py-2 text-[13.5px] font-semibold text-brand transition-colors hover:bg-bg-alt"
+                    >
+                      All resources
+                    </Link>
                   </div>
                   <div className="mt-4 border-t border-line pt-4">
                     <p className="mb-2.5 text-[13px] text-muted">Not sure where to start?</p>
@@ -345,6 +357,13 @@ export default function Header() {
                   {t.label}
                 </Link>
               ))}
+              <Link
+                href="/resources"
+                onClick={() => setDrawerFor(null)}
+                className="flex min-h-[48px] items-center rounded-xl px-3 text-sm font-semibold text-brand transition-colors hover:bg-bg-alt"
+              >
+                All resources
+              </Link>
             </div>
 
             <div className="mb-6 flex flex-col gap-0.5 border-t border-line pt-4">

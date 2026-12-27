@@ -40,12 +40,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", "weekly", 1),
     page("/services", "monthly", 0.9),
-    ...services.map((s) => page(`/services/${s.slug}`, "monthly", 0.8)),
+    ...services.map((s) => page(`/services/${s.slug}`, "monthly", 0.8, s.updated ? new Date(s.updated) : undefined)),
     page(STRESSED_ASSET_PATH, "monthly", 0.8),
     page("/property-marketplace", "daily", 0.9),
     page("/property-marketplace?view=specialists", "weekly", 0.7),
     page("/sell", "monthly", 0.8),
-    ...resources.map((r) => page(`/resources/${r.slug}`, "monthly", 0.7)),
+    page("/resources", "monthly", 0.7, new Date("2026-12-27")),
+    ...resources.map((r) => page(`/resources/${r.slug}`, "monthly", 0.7, r.reviewed ? new Date(r.reviewed) : undefined)),
     page("/blog", "weekly", 0.7),
     ...publishedPosts.map((p) => page(`/blog/${p.slug}`, "monthly", 0.6, postDate(p.date))),
     // A new URL with new content, so it carries its own date rather than

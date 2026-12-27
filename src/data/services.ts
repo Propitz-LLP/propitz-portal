@@ -1,4 +1,5 @@
 import { IMG } from "./site";
+import { STAR_GUIDE } from "./resources";
 
 /* ------------------------------------------------------------------ */
 /*  The eight services.                                                */
@@ -34,6 +35,10 @@ export type Service = {
   scope?: { heading: string; items: string[] };
   /** A short clarification shown after the journey. */
   note?: string;
+  /** The guide that explains the rules behind this service. */
+  guide?: { text: string; label: string; href: string };
+  /** When the copy was last rewritten, for the sitemap (YYYY-MM-DD). */
+  updated?: string;
   /** Indicative documents. Empty when the service is not document-led. */
   documents: string[];
   /** Where PropITZ's responsibility ends and the professional's begins. */
@@ -62,24 +67,31 @@ export const services: Service[] = [
     title: "Property Registration Assistance",
     label: "Register your property with the right documents, office and process support",
     short:
-      "The right Sub-Registrar Office, documents checked first, and execution-day assistance where included.",
+      "The right registration method, documents checked first, and help with online submission or your SRO appointment.",
     outcome:
-      "PropITZ helps coordinate the property registration process from document readiness to execution-day support. We help identify the applicable Sub-Registrar Office, organise the required documents, coordinate relevant professionals where needed and guide you through the registration workflow.",
+      "Some property documents are now registered fully online, and others still need a visit to the Sub-Registrar Office. PropITZ identifies the method that applies to your transaction, checks that your documents are ready, and coordinates the steps through to completion.",
     image: `${IMG}/EC-Patta-Chitta-Guideline-Value-GV.jpeg`,
     icon: `${IMG}/icon-service-item-1.svg`,
     handles: [
-      "Identifying the Sub-Registrar Office with jurisdiction over your property",
-      "Organising the documents the registration requires, and flagging gaps before the appointment",
+      "Identifying the registration method for your transaction, and the Sub-Registrar Office responsible for the property",
+      "Organising the documents the registration requires, and flagging gaps before you submit or book",
       "Coordinating an advocate or other professional where your case needs one",
-      "Guiding the appointment and registration workflow, including the TNREGINET booking or online submission",
-      "Execution-day support at the SRO, where included in the engagement",
+      "Guiding the TNREGINET step: online submission, or the SRO appointment where one is needed",
+      "Support at the SRO on the day of a visit, where included in the engagement",
+      "Guidance on what follows registration, such as downloading the registered document and record updates",
     ],
     process: [
-      "Share property and transaction details",
-      "Confirm the applicable SRO and document requirements",
-      "Resolve document / professional requirements",
-      "Coordinate appointment and execution-day process",
+      "We identify your transaction and the registration method that applies",
+      "We review whether your documents are ready",
+      "We coordinate the online submission or SRO appointment, whichever applies",
+      "We assist with completion and the documents needed afterwards",
     ],
+    guide: {
+      text: "New plots and flats, home-loan documents, family deeds and resales do not all follow the same route.",
+      label: "Compare the registration methods in our STAR 3.0 guide",
+      href: STAR_GUIDE,
+    },
+    updated: "2026-12-27",
     documents: [
       "Parent / title deed",
       "Encumbrance Certificate",
@@ -97,11 +109,11 @@ export const services: Service[] = [
       },
       {
         q: "Do I still have to visit the Sub-Registrar Office?",
-        a: "It depends on the document. Since 17 August 2026, the first sale of a plot or flat must be submitted online, with no visit. Loan documents filed by banks are online too. For a resale deed, expect to visit so that photos and biometrics can be taken. The rules are changing in phases, so we confirm the current position for your case.",
+        a: "Not always. Since 17 August 2026, the first sale of a plot or flat by a promoter or builder must be submitted online, with no visit. Title-deed deposits and loan-closure receipts filed by banks and financial institutions are online too. Most other documents, including resale deeds, still need the parties at the office for photos and fingerprints. The rules are changing in phases, so we confirm the current position for your case.",
       },
       {
         q: "Will someone assist me on registration day?",
-        a: "Execution-day coordination can be included depending on the engagement and applicable SRO process.",
+        a: "If your document needs a visit, coordination on the day can be included, depending on the engagement and the applicable SRO process. If it is submitted online, we guide you through the submission instead.",
       },
       {
         q: "What documents will I need?",
@@ -110,7 +122,7 @@ export const services: Service[] = [
     ],
     seoTitle: "Property Registration Assistance in Chennai & Tamil Nadu",
     seoDescription:
-      "Register your property at the right Sub-Registrar Office in Tamil Nadu. PropITZ checks your documents, guides the TNREGINET step and, where included in the engagement, assists on execution day.",
+      "Register property in Tamil Nadu by the right method. PropITZ checks your documents and coordinates online submission or your Sub-Registrar Office appointment.",
   },
   {
     slug: "document-checklist-guidance",
@@ -228,25 +240,32 @@ export const services: Service[] = [
   {
     slug: "sro-process-assistance",
     title: "SRO Process Assistance",
-    label: "Know which SRO handles your property — and what to do before you go",
+    label: "Know whether you need an SRO visit, and what to prepare either way",
     short:
-      "The right office, the right appointment and the right paperwork before your SRO visit.",
+      "Which route your document takes, the right office, the right paperwork, and help in person where a visit is needed.",
     outcome:
-      "PropITZ helps identify the applicable Sub-Registrar Office, understand the process, prepare the required documents and coordinate the procedural steps involved before and during your SRO visit.",
+      "Not every document needs a visit to the Sub-Registrar Office. PropITZ explains which registration route applies to yours, helps you prepare the documents, supports you through the procedure and, where a visit is needed, can assist in person.",
     image: `${IMG}/service4.avif`,
     icon: `${IMG}/icon-service-item-4.svg`,
     handles: [
+      "Explaining whether your document is submitted online, needs a visit, or both",
       "Identifying the Sub-Registrar Office that holds jurisdiction over your property",
-      "Explaining the process and the appointment steps",
-      "Checking your documents are ready before the visit",
-      "Where execution-day assistance is part of the engagement, a PropITZ coordinator can support you through the applicable SRO process",
+      "Checking your documents are ready before you submit or attend",
+      "Guiding you through the TNREGINET steps, and the appointment where one is needed",
+      "Where a visit is needed and assistance is part of the engagement, a PropITZ coordinator can support you at the SRO",
     ],
     process: [
-      "Identify the applicable SRO",
-      "Check transaction and document requirements",
-      "Prepare for appointment / execution",
-      "Coordinate the SRO visit where included in the engagement",
+      "We confirm the registration route and the SRO responsible",
+      "We check the document requirements for your transaction",
+      "We prepare you for online submission, or for the appointment",
+      "We assist at the SRO where a visit is needed and this is included in the engagement",
     ],
+    guide: {
+      text: "Some documents are registered without a visit, some need a visit only for identity checks, and others follow the usual process.",
+      label: "See when a visit is needed in our STAR 3.0 guide",
+      href: STAR_GUIDE,
+    },
+    updated: "2026-12-27",
     documents: [
       "Documents for the transaction being registered",
       "Identity and PAN documents of all parties",
@@ -261,11 +280,11 @@ export const services: Service[] = [
       },
       {
         q: "Do I need to visit the SRO in person?",
-        a: "It depends on the document. Since 17 August 2026, the first sale of a plot or flat must be submitted online, with no visit. Loan documents filed by banks are online too. For a resale deed, expect to visit so that photos and biometrics can be taken. The rules are changing in phases, so we confirm the current position for your case.",
+        a: "Not always. Since 17 August 2026, the first sale of a plot or flat by a promoter or builder must be submitted online, with no visit. Title-deed deposits and loan-closure receipts filed by banks and financial institutions are online too. Most other documents, including resale deeds, still need the parties at the office for photos and fingerprints. The rules are changing in phases, so we confirm the current position for your case.",
       },
       {
-        q: "Can PropITZ help with the appointment and process?",
-        a: "Yes. PropITZ can coordinate applicable procedural steps subject to current government systems and rules.",
+        q: "Can PropITZ help with the online submission or appointment?",
+        a: "Yes. PropITZ can guide and coordinate the steps that apply to your document, subject to current government systems and rules.",
       },
       {
         q: "Can PropITZ guarantee an appointment or registration outcome?",
@@ -274,7 +293,7 @@ export const services: Service[] = [
     ],
     seoTitle: "Sub-Registrar Office (SRO) Help in Tamil Nadu",
     seoDescription:
-      "Find the right Sub-Registrar Office, book the appointment and get your paperwork ready. PropITZ helps you through SRO processes across Tamil Nadu.",
+      "Find out whether your document needs a Sub-Registrar Office visit, which office handles it and what to prepare. Guidance and in-person help across Tamil Nadu.",
   },
   {
     slug: "property-advisory-support",

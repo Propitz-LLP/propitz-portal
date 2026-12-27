@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn-icons-png.flaticon.com" },
     ],
   },
+  /**
+   * Only the live site may be indexed. Vercel adds this header to its own
+   * preview addresses, but not to a custom staging domain. robots.txt stays
+   * open on purpose: a crawler must fetch a page to see that it is noindex.
+   */
+  async headers() {
+    if (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   async redirects() {
     return [
       // Service pages that were once at the site root (SEO cleanup, Sept 2026).

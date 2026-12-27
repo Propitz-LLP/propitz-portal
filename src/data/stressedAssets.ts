@@ -20,8 +20,14 @@ export const stressedAsset = {
     "We assist with stalled real estate projects, stressed loan accounts, properties tied up in litigation and distressed acquisition opportunities.",
   ],
   cta: "Discuss a stressed asset",
-  /** Shown in the services menu, the services page and the footer. */
+  /** Shown on the services page. */
   summary: "For lenders, developers and investors: stalled projects, stressed loans, litigation and distressed acquisitions.",
+  /** The strip on the homepage, after the eight services. */
+  home: {
+    heading: "Complex property problems require coordinated solutions.",
+    text: "Support for lenders, developers, investors and institutions dealing with stressed real estate assets, stalled developments, distressed acquisitions and property-related disputes.",
+    cta: "Explore Stressed Asset Resolution",
+  },
 };
 
 export const audiences = [

@@ -221,6 +221,17 @@
     content: "(" counter(clause, lower-alpha) ")";
     @apply top-0 h-auto w-auto rounded-none bg-transparent font-semibold text-ink;
   }
+  /* Steps in a guide: 1, 2, 3 rather than clause letters. */
+  .prose-content ol.steps > li::before {
+    content: counter(clause) ".";
+  }
+  /* The order or circular a section of a guide rests on. */
+  .prose-content p.basis {
+    @apply -mt-1 text-[13px] text-muted;
+  }
+  .prose-content p.basis a {
+    @apply underline underline-offset-2 hover:text-brand;
+  }
 }
 
 /* Subtle entrance animation */

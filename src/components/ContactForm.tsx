@@ -23,9 +23,10 @@ const initial: LeadState = {};
  *
  * Asks for the four things a coordinator needs to act (who, how to reach
  * them, where the property is, what they need) plus how they would like to
- * be contacted, and stores it as a lead in Supabase.
+ * be contacted, and stores it as a lead in Supabase. `from` is the service or
+ * resource page the visitor came from, kept as the lead's page.
  */
-export default function ContactForm({ need }: { need?: RequirementKey }) {
+export default function ContactForm({ need, from }: { need?: RequirementKey; from?: string }) {
   const [state, action, pending] = useActionState(submitLead, initial);
   const [channel, setChannel] = useState<(typeof CHANNELS)[number]>("WhatsApp");
   const [badMobile, setBadMobile] = useState(false);
@@ -62,7 +63,7 @@ export default function ContactForm({ need }: { need?: RequirementKey }) {
   return (
     <form action={action} className="card p-6 sm:p-8">
       <input type="hidden" name="source" value="request" />
-      <input type="hidden" name="page" value="contact-us" />
+      <input type="hidden" name="page" value={from ?? "contact-us"} />
       <CampaignField />
       {/* honeypot */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />

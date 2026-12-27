@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { resourceCards } from "@/data/site";
 import { publishedPosts as posts } from "@/data/blog";
+import ResourceCard from "@/components/ResourceCard";
 import FAQ from "@/components/FAQ";
 import CTASection from "@/components/CTASection";
 import IntentHero from "@/components/home/IntentHero";
@@ -10,6 +11,7 @@ import TrustStrip from "@/components/home/TrustStrip";
 import StarExplainer from "@/components/home/StarExplainer";
 import Phygital from "@/components/home/Phygital";
 import ServicesGrid from "@/components/home/ServicesGrid";
+import StressedAssetStrip from "@/components/home/StressedAssetStrip";
 import MarketplaceTeaser from "@/components/home/MarketplaceTeaser";
 
 export const metadata: Metadata = {
@@ -50,6 +52,9 @@ export default function Home() {
       {/* most-used services */}
       <ServicesGrid />
 
+      {/* specialist advisory, separate from the eight */}
+      <StressedAssetStrip />
+
       {/* why PropITZ: the phygital model, then the numbers behind it */}
       <Phygital />
       <TrustStrip />
@@ -67,11 +72,7 @@ export default function Home() {
           </div>
           <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {resourceCards.map((r) => (
-              <Link key={r.title} href={r.href} className="group relative flex min-h-[260px] sm:min-h-[360px] flex-col justify-end overflow-hidden rounded-3xl p-6">
-                <Image src={r.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" unoptimized />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" aria-hidden />
-                <h3 className="relative text-xl leading-snug text-white">{r.title}</h3>
-              </Link>
+              <ResourceCard key={r.title} title={r.title} href={r.href} image={r.image} />
             ))}
           </div>
           <p className="mt-10 text-center text-slate-300">

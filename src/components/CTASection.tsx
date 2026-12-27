@@ -5,8 +5,11 @@ import Reveal from "./Reveal";
 
 export default function CTASection({
   heading = "Tell us what you are trying to do",
+  request = requestHref(),
 }: {
   heading?: string;
+  /** Where Start a Request goes; service and resource pages pass their own. */
+  request?: string;
 }) {
   return (
     <section className="relative overflow-hidden">
@@ -27,7 +30,7 @@ export default function CTASection({
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href={requestHref()} className="btn-accent">
+            <Link href={request} className="btn-accent">
               Start a Request
             </Link>
             <a

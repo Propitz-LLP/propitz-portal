@@ -14,20 +14,8 @@ import {
   TIMELINE_NOTE,
 } from "@/data/services";
 import { whatsappHref } from "@/data/site";
-import { requestHref, type RequirementKey } from "@/data/leads";
+import { requestHrefFor } from "@/data/leads";
 import VendorPanelNotice from "@/components/VendorPanelNotice";
-
-/** Opens Start a Request with the matching requirement already chosen. */
-const need: Record<string, RequirementKey> = {
-  "property-registration-assistance": "register",
-  "document-checklist-guidance": "documents",
-  "property-verification-coordination": "verify",
-  "sro-process-assistance": "sro",
-  "property-advisory-support": "advisory",
-  "professional-network-access": "professional",
-  "transactional-structuring-support": "structuring",
-  "negotiation-deal-support": "negotiation",
-};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -66,6 +54,10 @@ export default async function ServiceDetailPage({
   const service = getService(slug);
   if (!service) notFound();
 
+  // Start a Request opens with this service chosen, and records this page.
+  const request = requestHrefFor(`/services/${service.slug}`);
+  const talk = request.replace("#request", "");
+
   const whatsapp = whatsappHref(
     `Hi PropITZ, I need help with ${service.title.toLowerCase()}.`
   );
@@ -100,7 +92,7 @@ export default async function ServiceDetailPage({
             {/* top-fold actions: Start a Request, then WhatsApp, then Talk to Us */}
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={requestHref(need[service.slug])}
+                href={request}
                 className="btn-primary gap-3 py-3.5 text-[15px]"
               >
                 Start a Request
@@ -116,7 +108,7 @@ export default async function ServiceDetailPage({
                 WhatsApp
               </a>
               <Link
-                href="/contact-us"
+                href={talk}
                 className="px-2 text-[15px] font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
               >
                 Talk to Us
@@ -175,6 +167,19 @@ export default async function ServiceDetailPage({
               <p className="mt-6 rounded-2xl bg-brand-50 px-5 py-4 text-sm leading-relaxed text-ink">
                 {service.note}
               </p>
+            )}
+
+            {service.guide && (
+              <Link
+                href={service.guide.href}
+                className="group mt-6 block rounded-2xl border border-brand-100 bg-surface p-5 transition-colors hover:border-brand"
+              >
+                <span className="block text-sm leading-relaxed text-body">{service.guide.text}</span>
+                <span className="mt-2 inline-flex items-center gap-2 text-[15px] font-semibold text-brand">
+                  {service.guide.label}
+                  <IconArrow size={15} />
+                </span>
+              </Link>
             )}
 
             {service.documents.length > 0 && (
@@ -259,7 +264,7 @@ export default async function ServiceDetailPage({
                 Tell us about your property and we will review the scope.
               </p>
               <Link
-                href={requestHref(need[service.slug])}
+                href={request}
                 className="btn-accent mt-5 w-full py-3.5 text-[15px]"
               >
                 Start a Request
@@ -274,7 +279,7 @@ export default async function ServiceDetailPage({
                 Chat on WhatsApp
               </a>
               <Link
-                href="/contact-us"
+                href={talk}
                 className="mt-4 block text-center text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-white"
               >
                 Talk to Us
@@ -307,7 +312,7 @@ export default async function ServiceDetailPage({
         </section>
       )}
 
-      <CTASection />
+      <CTASection request={request} />
     </>
   );
 }

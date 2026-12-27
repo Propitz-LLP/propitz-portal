@@ -36,7 +36,46 @@ export type RequirementKey = (typeof REQUIREMENTS)[number]["key"];
 
 export const CHANNELS = ["WhatsApp", "Call", "Email"] as const;
 
-/** Link to the Start a Request form, optionally pre-selected. */
-export function requestHref(need?: RequirementKey) {
-  return need ? `/contact-us?need=${need}#request` : "/contact-us#request";
+/** The requirement each service page opens the form with. */
+export const SERVICE_NEED: Record<string, RequirementKey> = {
+  "property-registration-assistance": "register",
+  "document-checklist-guidance": "documents",
+  "property-verification-coordination": "verify",
+  "sro-process-assistance": "sro",
+  "property-advisory-support": "advisory",
+  "professional-network-access": "professional",
+  "transactional-structuring-support": "structuring",
+  "negotiation-deal-support": "negotiation",
+};
+
+/**
+ * Link to the Start a Request form, optionally pre-selected. `from` is the
+ * page the visitor clicked on ("/services/sro-process-assistance"); the form
+ * saves it as the lead's page, so the team sees where the enquiry began.
+ */
+export function requestHref(need?: RequirementKey, from?: string) {
+  const query = new URLSearchParams();
+  if (need) query.set("need", need);
+  const page = cleanFrom(from);
+  if (page) query.set("from", page);
+  const q = query.toString();
+  return `/contact-us${q ? `?${q}` : ""}#request`;
+}
+
+/** Start a Request from a service or resource page, keeping both. */
+export function requestHrefFor(pathname: string) {
+  const [, area, slug] = pathname.split("/");
+  if (area === "services" && slug) return requestHref(SERVICE_NEED[slug], pathname);
+  if (area === "services" || area === "resources") return requestHref(undefined, pathname);
+  return requestHref();
+}
+
+/**
+ * A page path as stored on a lead: no leading slash, only the characters our
+ * own paths use. It arrives in a URL, so anything else is dropped.
+ */
+export function cleanFrom(from: unknown): string | undefined {
+  if (typeof from !== "string") return undefined;
+  const page = from.replace(/^\/+/, "");
+  return /^(services|resources)(\/[a-z0-9-]{1,100})?$/.test(page) ? page : undefined;
 }

@@ -38,7 +38,7 @@ export const articleCtas: Record<string, ArticleCta> = {
   /* resources */
   "stamp-duty-registration-fee-calculator": {
     question: "Registering a property soon?",
-    text: "We confirm the right Sub-Registrar Office, check your documents before booking and can assist on execution day, where included in the engagement.",
+    text: "We confirm the registration method and the right Sub-Registrar Office, check your documents, and can assist on the day of a visit, where included in the engagement.",
     action: "Start a registration request",
     href: "/services/property-registration-assistance",
   },
@@ -50,7 +50,7 @@ export const articleCtas: Record<string, ArticleCta> = {
   },
   "sub-registrar-office-sro-information-tamil-nadu": {
     question: "Need help at the Sub-Registrar Office?",
-    text: "We confirm which SRO handles your property, guide the appointment and check your paperwork before the visit.",
+    text: "We confirm which SRO handles your property and whether you need to visit, check your paperwork, and guide the online submission or appointment.",
     action: "Get SRO help",
     href: "/services/sro-process-assistance",
   },

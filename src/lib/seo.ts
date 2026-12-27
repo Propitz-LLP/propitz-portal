@@ -12,10 +12,16 @@ export function pageMetadata({
   title,
   description,
   path,
+  image,
+  article,
 }: {
   title: string;
   description: string;
   path: string;
+  /** Preview image for shares of this page. */
+  image?: string;
+  /** Marks the page as an article, last reviewed on this date (YYYY-MM-DD). */
+  article?: { modified: string };
 }): Metadata {
   return {
     title,
@@ -26,8 +32,11 @@ export function pageMetadata({
       title: `${title} — PropITZ`,
       description,
       url: path,
-      type: "website",
       siteName: "PropITZ",
+      ...(image ? { images: [{ url: image }] } : {}),
+      ...(article
+        ? { type: "article" as const, modifiedTime: article.modified }
+        : { type: "website" as const }),
     },
   };
 }

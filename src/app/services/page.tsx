@@ -34,13 +34,13 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          {/* A separate service, for lenders, developers and investors. */}
+          {/* Specialist advisory: separate from the eight, as in the menu and footer. */}
           <Link
             href={STRESSED_ASSET_PATH}
             className="mt-12 flex flex-col gap-4 rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow-card)] transition-colors hover:border-brand sm:flex-row sm:items-center sm:justify-between"
           >
             <span>
-              <span className="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-faint">Also from PropITZ</span>
+              <span className="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-faint">Specialist advisory</span>
               <span className="mt-1 block text-2xl text-ink">{stressedAsset.title}</span>
               <span className="mt-1.5 block max-w-2xl leading-relaxed text-body">{stressedAsset.summary}</span>
             </span>

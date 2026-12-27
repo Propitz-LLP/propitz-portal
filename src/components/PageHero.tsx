@@ -5,11 +5,14 @@ export default function PageHero({
   subtitle,
   image,
   crumb,
+  parent,
 }: {
   title: string;
   subtitle?: string;
   image?: string;
   crumb?: string;
+  /** The page one level up, shown between Home and this one. */
+  parent?: { label: string; href: string };
 }) {
   return (
     <section className="relative overflow-hidden bg-ink">
@@ -27,6 +30,14 @@ export default function PageHero({
             Home
           </Link>
           <span aria-hidden>/</span>
+          {parent && (
+            <>
+              <Link href={parent.href} className="hover:text-brand-light">
+                {parent.label}
+              </Link>
+              <span aria-hidden>/</span>
+            </>
+          )}
           <span className="text-white">{crumb ?? title}</span>
         </nav>
         <h1 className="max-w-3xl text-4xl text-white sm:text-5xl">{title}</h1>

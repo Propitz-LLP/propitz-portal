@@ -57,9 +57,9 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Services */}
+        {/* Services: the eight, then specialist advisory as its own group */}
         <div>
-          <h4 className="text-lg font-semibold text-white">Our Services</h4>
+          <h4 className="text-lg font-semibold text-white">Property Services</h4>
           <ul className="mt-5 space-y-3.5 text-[15px]">
             {services.map((s) => (
               <li key={s.slug}>
@@ -68,6 +68,10 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+          </ul>
+
+          <h4 className="mt-8 text-lg font-semibold text-white">Specialist Advisory</h4>
+          <ul className="mt-5 space-y-3.5 text-[15px]">
             <li>
               <Link href={STRESSED_ASSET_PATH} className="text-slate-400 transition-colors hover:text-accent">
                 {stressedAsset.title}

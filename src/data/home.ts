@@ -87,19 +87,19 @@ export const registrationWalkthrough = {
  */
 export const starExplainer = {
   summary:
-    "STAR 3.0 is the Tamil Nadu Registration Department's new property registration system, launched in January 2026. Some documents are now registered fully online, so whether you visit the Sub-Registrar Office depends on what you are registering.",
+    "STAR 3.0 is the Tamil Nadu Registration Department's new property registration system, launched in January 2026. Some documents are now registered fully online, others are submitted online before a visit, and some still follow the usual process at the office.",
   points: [
     {
       title: "New plot or flat: online only",
       text: "Since 17 August 2026, the first sale by a promoter or builder is submitted online. No office visit and no token.",
     },
     {
-      title: "Home loan papers: online through your bank",
-      text: "Since 15 September 2026, this covers the deposit of title deeds, and the receipt when the loan is repaid.",
+      title: "Home loan papers: online, by different routes",
+      text: "Title-deed deposits and loan-closure receipts filed by lenders are online only. You can also submit a deposit from your own login, but a receipt must come from the lender.",
     },
     {
-      title: "Resale: expect one visit",
-      text: "You can submit the documents online first, then visit the office for photos and fingerprints.",
+      title: "Resale, family and other deeds: it depends",
+      text: "Many can be submitted online first, with a visit only for identity checks. The guide shows which route applies to your document.",
     },
   ],
   href: "/resources/star-3-online-property-registration-tamil-nadu",
@@ -149,7 +149,7 @@ export const servicesDetail = [
     n: "01",
     title: "Property registration assistance",
     ta: "பத்திரப் பதிவு",
-    blurb: "Which office, which annexures, who must be present, and execution-day assistance where included.",
+    blurb: "Which method applies, which documents, online submission or appointment, and help through to completion.",
     href: "/services/property-registration-assistance",
   },
   {
@@ -170,7 +170,7 @@ export const servicesDetail = [
     n: "04",
     title: "Sub-Registrar Office assistance",
     ta: "சார்பதிவாளர் அலுவலகம்",
-    blurb: "The correct office for the survey number, the slot, and what happens on the day.",
+    blurb: "Whether you need a visit at all, the correct office for the survey number, and support on the day where needed.",
     href: "/services/sro-process-assistance",
   },
   {

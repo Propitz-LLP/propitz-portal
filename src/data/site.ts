@@ -68,6 +68,7 @@ export const nav: NavItem[] = [
   { label: "About Us", href: "/about-us" },
   { label: "Property Marketplace", href: "/property-marketplace" },
   { label: "Sell a Property", href: "/sell" },
+  { label: "Resources", href: "/resources" },
   { label: "Insights", href: "/blog" },
   { label: "Join PropITZ", href: "/join-propitz" },
   { label: "Contact Us", href: "/contact-us" },
